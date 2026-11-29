@@ -4,7 +4,7 @@ Mobile recipe viewer for Josh's Notion recipe hub, served at
 **https://joshhaaronn.github.io/recipes/**
 
 Notion stays the only place recipes are written. This repo holds a generator that
-reads that database and bakes it into one self-contained `index.html`, which GitHub
+reads that database and bakes it into `index.html` plus an `img/` folder, which GitHub
 Pages serves. The page is a snapshot, not a live query - it changes only when the
 generator is re-run and pushed.
 
@@ -12,7 +12,8 @@ generator is re-run and pushed.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site. One file: markup, CSS, and every cover image inlined as a webp data URI. No JavaScript, no external requests. ~1.4 MB. |
+| `index.html` | The page: markup and CSS only (~185 KB). Cover images are lazy-loaded files in `img/`: a 480px thumb for the card, a 900px hero loaded only when a recipe is opened. |
+| `img/` | Generated cover images (webp). Committed so a blocked source download keeps the previous image. |
 | `build.py` | Regenerates `index.html` from Notion. |
 
 ## Rebuild

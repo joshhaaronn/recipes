@@ -6,7 +6,7 @@ Usage:  python3 build.py [output_path]        # default: ./index.html
 Reads Notion through the `tools notion ...` CLI (the connected Notion integration
 supplies auth - there are no keys in this file or this repo). See README.md.
 """
-import base64, html, io, json, os, re, subprocess, sys, tempfile
+import base64, hashlib, html, io, json, os, re, subprocess, sys, tempfile
 from collections import Counter
 from datetime import datetime
 from PIL import Image
@@ -61,26 +61,52 @@ for r in data:
     print("  body: %s" % r["title"])
     r["md"] = tools("notion", "read-page-markdown", "--page-id", r["id"], "--json")["result"]["markdown"]
 
-# covers: Notion's S3 links expire, so every image is downloaded and embedded as a data URI
-def img_data(url, w=900, q=68):
+# covers: Notion's S3 links expire, so every image is downloaded and saved as files in img/
+# (a 900px hero and a 480px thumb, webp). The page references them lazily, so the HTML stays small.
+IMG_DIR = os.path.join(os.path.dirname(os.path.abspath(OUT)), "img")
+def rid(r): return 'r' + r['id'].split('-')[0][:8] + r['id'][-4:]
+
+def img_files(r, q=70):
+    url = r["cover"]
     if not url:
         return None
     p = os.path.join(WORK, "cover")
-    if subprocess.run(["curl", "-sL", "--max-time", "30", "-A", "Mozilla/5.0", "-o", p, url]).returncode:
-        return None
+    ok = subprocess.run(["curl", "-sL", "--max-time", "30", "-A", "Mozilla/5.0", "-o", p, url]).returncode == 0
     try:
-        im = Image.open(p).convert("RGB")
+        im = Image.open(p).convert("RGB") if ok else None
     except Exception:
-        return None
-    if im.width > w:
-        im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-    b = io.BytesIO()
-    im.save(b, "WEBP", quality=q, method=5)
-    return "data:image/webp;base64," + base64.b64encode(b.getvalue()).decode()
+        im = None
+    if im is None:
+        # some source sites block downloads (e.g. Cloudflare): reuse the image saved by a previous build
+        old = {}
+        for f in (os.listdir(IMG_DIR) if os.path.isdir(IMG_DIR) else []):
+            if f.startswith(rid(r) + "-h-"): old["hero"] = "img/" + f
+            if f.startswith(rid(r) + "-t-"): old["thumb"] = "img/" + f
+        return old if len(old) == 2 else None
+    os.makedirs(IMG_DIR, exist_ok=True)
+    out = {}
+    for key, w in (("hero", 900), ("thumb", 480)):
+        x = im
+        if x.width > w:
+            x = x.resize((w, round(x.height * w / x.width)), Image.LANCZOS)
+        b = io.BytesIO()
+        x.save(b, "WEBP", quality=q, method=5)
+        h = hashlib.md5(b.getvalue()).hexdigest()[:8]
+        name = "%s-%s-%s.webp" % (rid(r), key[0], h)
+        open(os.path.join(IMG_DIR, name), "wb").write(b.getvalue())
+        out[key] = "img/" + name
+    return out
 
 for r in data:
     print("  cover: %s" % r["title"])
-    r["imgdata"] = img_data(r["cover"])
+    r["imgdata"] = img_files(r)
+
+# remove image files no recipe uses any more
+if os.path.isdir(IMG_DIR):
+    keep = {os.path.basename(v) for r in data if r["imgdata"] for v in r["imgdata"].values()}
+    for f in os.listdir(IMG_DIR):
+        if f not in keep:
+            os.remove(os.path.join(IMG_DIR, f))
 
 recipes = data
 
@@ -145,8 +171,6 @@ cnt = Counter(t for r in recipes for t in (r['tags'] or []))
 tags = [t for t, _ in cnt.most_common()]
 def slug(t): return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
-def rid(r): return 'r' + r['id'].split('-')[0][:8] + r['id'][-4:]
-
 cards, details = [], []
 for r in recipes:
     tg = r['tags'] or []
@@ -155,13 +179,13 @@ for r in recipes:
     if r['serv']: meta.append(f"serves {r['serv']}")
     metatxt = ' · '.join(meta) or (tg[0] if tg else '')
     im = r['imgdata']
-    thumb = f'<div class="ph i-{rid(r)}"></div>' if im else '<div class="ph noimg">🍳</div>'
+    thumb = f'<img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="{im["thumb"]}">' if im else '<div class="ph noimg">🍳</div>'
     cards.append(f'''<a class="card" href="#{rid(r)}" data-tags="{' '.join(slug(t) for t in tg)}">
   <div class="ph-wrap">{thumb}</div>
   <div class="card-b"><h2>{esc(r['title'])}</h2><div class="meta">{esc(metatxt)}</div></div>
 </a>''')
 
-    hero = f'<div class="heroimg i-{rid(r)}"></div>' if im else ''
+    hero = '<div class="heroimg"></div>' if im else ''
     pills = ''.join(f'<span class="pill">{esc(t)}</span>' for t in tg)
     shop = ''
     if r['ing']:
@@ -190,7 +214,7 @@ for r in recipes:
 
 anchors = '<span class="f" id="all"></span>' + ''.join(f'<span class="f" id="t-{slug(t)}"></span>' for t in tags)
 chips = '<a class="chip" href="#all">All</a>' + ''.join(f'<a class="chip" href="#t-{slug(t)}">{esc(t)}</a>' for t in tags)
-img_css = '\n'.join(f'.i-{rid(r)}{{background-image:url({r["imgdata"]})}}' for r in recipes if r['imgdata'])
+img_css = '\n'.join(f'#{rid(r)}:target .heroimg{{background-image:url({r["imgdata"]["hero"]})}}' for r in recipes if r['imgdata'])
 filter_css = '\n'.join(
     f'#t-{slug(t)}:target ~ .grid .card:not([data-tags~="{slug(t)}"]){{display:none}}\n'
     f'#t-{slug(t)}:target ~ .bar .chip[href="#t-{slug(t)}"]{{background:var(--ink);color:#fff;border-color:var(--ink)}}'
@@ -213,7 +237,7 @@ header p{color:var(--mut);font-size:13px;margin-top:5px}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:20px 16px}}
 .card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(30,25,18,.04)}
 .ph-wrap{aspect-ratio:4/3;background:#efe9e0;overflow:hidden}
-.ph{width:100%;height:100%;background-size:cover;background-position:center}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
 .noimg{display:flex;align-items:center;justify-content:center;font-size:30px}
 .card-b{padding:10px 11px 12px;min-height:70px}
 .card-b h2{font:600 15px/1.28 ui-serif,Georgia,serif;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
