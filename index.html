@@ -81,12 +81,14 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
 #t-quick:target ~ .bar .chip[href="#t-quick"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-easy:target ~ .grid .card:not([data-tags~="easy"]){display:none}
 #t-easy:target ~ .bar .chip[href="#t-easy"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-cold:target ~ .grid .card:not([data-tags~="cold"]){display:none}
+#t-cold:target ~ .bar .chip[href="#t-cold"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-vegetarian:target ~ .grid .card:not([data-tags~="vegetarian"]){display:none}
 #t-vegetarian:target ~ .bar .chip[href="#t-vegetarian"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-noodles:target ~ .grid .card:not([data-tags~="noodles"]){display:none}
 #t-noodles:target ~ .bar .chip[href="#t-noodles"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-#t-cold:target ~ .grid .card:not([data-tags~="cold"]){display:none}
-#t-cold:target ~ .bar .chip[href="#t-cold"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-sides:target ~ .grid .card:not([data-tags~="sides"]){display:none}
+#t-sides:target ~ .bar .chip[href="#t-sides"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-salad:target ~ .grid .card:not([data-tags~="salad"]){display:none}
 #t-salad:target ~ .bar .chip[href="#t-salad"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-meal-prep:target ~ .grid .card:not([data-tags~="meal-prep"]){display:none}
@@ -95,8 +97,6 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
 #t-bowl:target ~ .bar .chip[href="#t-bowl"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-breakfast:target ~ .grid .card:not([data-tags~="breakfast"]){display:none}
 #t-breakfast:target ~ .bar .chip[href="#t-breakfast"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-#t-sides:target ~ .grid .card:not([data-tags~="sides"]){display:none}
-#t-sides:target ~ .bar .chip[href="#t-sides"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-thai:target ~ .grid .card:not([data-tags~="thai"]){display:none}
 #t-thai:target ~ .bar .chip[href="#t-thai"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-soup:target ~ .grid .card:not([data-tags~="soup"]){display:none}
@@ -131,6 +131,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
 #t-summer:target ~ .bar .chip[href="#t-summer"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 #t-tacos:target ~ .grid .card:not([data-tags~="tacos"]){display:none}
 #t-tacos:target ~ .bar .chip[href="#t-tacos"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#r443302d39948:target .heroimg{background-image:url(img/r443302d39948-h-27feeaab.webp)}
 #r443302d391c0:target .heroimg{background-image:url(img/r443302d391c0-h-995feaa4.webp)}
 #r427302d3103b:target .heroimg{background-image:url(img/r427302d3103b-h-75d9da54.webp)}
 #r427302d3d840:target .heroimg{background-image:url(img/r427302d3d840-h-118bdbb1.webp)}
@@ -180,11 +181,14 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
 </head>
 <body id="top">
 <div class="wrap">
-<header><h1>Recipes</h1><p>45 recipes &middot; from your Notion hub</p></header>
-<span class="f" id="all"></span><span class="f" id="t-vegan"></span><span class="f" id="t-dinner"></span><span class="f" id="t-spicy"></span><span class="f" id="t-tofu"></span><span class="f" id="t-lunch"></span><span class="f" id="t-comfort-food"></span><span class="f" id="t-high-protein"></span><span class="f" id="t-quick"></span><span class="f" id="t-easy"></span><span class="f" id="t-vegetarian"></span><span class="f" id="t-noodles"></span><span class="f" id="t-cold"></span><span class="f" id="t-salad"></span><span class="f" id="t-meal-prep"></span><span class="f" id="t-bowl"></span><span class="f" id="t-breakfast"></span><span class="f" id="t-sides"></span><span class="f" id="t-thai"></span><span class="f" id="t-soup"></span><span class="f" id="t-chinese"></span><span class="f" id="t-korean"></span><span class="f" id="t-wrap"></span><span class="f" id="t-staples"></span><span class="f" id="t-mexican"></span><span class="f" id="t-no-cook"></span><span class="f" id="t-japanese"></span><span class="f" id="t-curry"></span><span class="f" id="t-rice"></span><span class="f" id="t-braised"></span><span class="f" id="t-bang-bang"></span><span class="f" id="t-caesar"></span><span class="f" id="t-budget"></span><span class="f" id="t-summer"></span><span class="f" id="t-tacos"></span>
-<div class="bar"><a class="chip" href="#all">All</a><a class="chip" href="#t-vegan">vegan</a><a class="chip" href="#t-dinner">dinner</a><a class="chip" href="#t-spicy">spicy</a><a class="chip" href="#t-tofu">tofu</a><a class="chip" href="#t-lunch">lunch</a><a class="chip" href="#t-comfort-food">comfort food</a><a class="chip" href="#t-high-protein">high protein</a><a class="chip" href="#t-quick">quick</a><a class="chip" href="#t-easy">easy</a><a class="chip" href="#t-vegetarian">vegetarian</a><a class="chip" href="#t-noodles">noodles</a><a class="chip" href="#t-cold">cold</a><a class="chip" href="#t-salad">salad</a><a class="chip" href="#t-meal-prep">meal prep</a><a class="chip" href="#t-bowl">bowl</a><a class="chip" href="#t-breakfast">breakfast</a><a class="chip" href="#t-sides">sides</a><a class="chip" href="#t-thai">thai</a><a class="chip" href="#t-soup">soup</a><a class="chip" href="#t-chinese">chinese</a><a class="chip" href="#t-korean">korean</a><a class="chip" href="#t-wrap">wrap</a><a class="chip" href="#t-staples">staples</a><a class="chip" href="#t-mexican">mexican</a><a class="chip" href="#t-no-cook">no cook</a><a class="chip" href="#t-japanese">japanese</a><a class="chip" href="#t-curry">curry</a><a class="chip" href="#t-rice">rice</a><a class="chip" href="#t-braised">braised</a><a class="chip" href="#t-bang-bang">bang bang</a><a class="chip" href="#t-caesar">caesar</a><a class="chip" href="#t-budget">budget</a><a class="chip" href="#t-summer">summer</a><a class="chip" href="#t-tacos">tacos</a></div>
+<header><h1>Recipes</h1><p>46 recipes &middot; from your Notion hub</p></header>
+<span class="f" id="all"></span><span class="f" id="t-vegan"></span><span class="f" id="t-dinner"></span><span class="f" id="t-spicy"></span><span class="f" id="t-tofu"></span><span class="f" id="t-lunch"></span><span class="f" id="t-comfort-food"></span><span class="f" id="t-high-protein"></span><span class="f" id="t-quick"></span><span class="f" id="t-easy"></span><span class="f" id="t-cold"></span><span class="f" id="t-vegetarian"></span><span class="f" id="t-noodles"></span><span class="f" id="t-sides"></span><span class="f" id="t-salad"></span><span class="f" id="t-meal-prep"></span><span class="f" id="t-bowl"></span><span class="f" id="t-breakfast"></span><span class="f" id="t-thai"></span><span class="f" id="t-soup"></span><span class="f" id="t-chinese"></span><span class="f" id="t-korean"></span><span class="f" id="t-wrap"></span><span class="f" id="t-staples"></span><span class="f" id="t-mexican"></span><span class="f" id="t-no-cook"></span><span class="f" id="t-japanese"></span><span class="f" id="t-curry"></span><span class="f" id="t-rice"></span><span class="f" id="t-braised"></span><span class="f" id="t-bang-bang"></span><span class="f" id="t-caesar"></span><span class="f" id="t-budget"></span><span class="f" id="t-summer"></span><span class="f" id="t-tacos"></span>
+<div class="bar"><a class="chip" href="#all">All</a><a class="chip" href="#t-vegan">vegan</a><a class="chip" href="#t-dinner">dinner</a><a class="chip" href="#t-spicy">spicy</a><a class="chip" href="#t-tofu">tofu</a><a class="chip" href="#t-lunch">lunch</a><a class="chip" href="#t-comfort-food">comfort food</a><a class="chip" href="#t-high-protein">high protein</a><a class="chip" href="#t-quick">quick</a><a class="chip" href="#t-easy">easy</a><a class="chip" href="#t-cold">cold</a><a class="chip" href="#t-vegetarian">vegetarian</a><a class="chip" href="#t-noodles">noodles</a><a class="chip" href="#t-sides">sides</a><a class="chip" href="#t-salad">salad</a><a class="chip" href="#t-meal-prep">meal prep</a><a class="chip" href="#t-bowl">bowl</a><a class="chip" href="#t-breakfast">breakfast</a><a class="chip" href="#t-thai">thai</a><a class="chip" href="#t-soup">soup</a><a class="chip" href="#t-chinese">chinese</a><a class="chip" href="#t-korean">korean</a><a class="chip" href="#t-wrap">wrap</a><a class="chip" href="#t-staples">staples</a><a class="chip" href="#t-mexican">mexican</a><a class="chip" href="#t-no-cook">no cook</a><a class="chip" href="#t-japanese">japanese</a><a class="chip" href="#t-curry">curry</a><a class="chip" href="#t-rice">rice</a><a class="chip" href="#t-braised">braised</a><a class="chip" href="#t-bang-bang">bang bang</a><a class="chip" href="#t-caesar">caesar</a><a class="chip" href="#t-budget">budget</a><a class="chip" href="#t-summer">summer</a><a class="chip" href="#t-tacos">tacos</a></div>
 <div class="grid">
-<a class="card" href="#r443302d391c0" data-tags="easy cold sides">
+<a class="card" href="#r443302d39948" data-tags="easy cold sides">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r443302d39948-t-e1006e68.webp"></div>
+  <div class="card-b"><h2>Spicy Marg Oysters</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r443302d391c0" data-tags="easy cold sides">
   <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r443302d391c0-t-31817a82.webp"></div>
   <div class="card-b"><h2>Summer Oyster Toppings, Three Ways</h2><div class="meta">30 min · serves 4</div></div>
 </a><a class="card" href="#r427302d3103b" data-tags="vegan dinner comfort-food">
@@ -323,7 +327,35 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
 </div>
 <footer>Mockup &middot; pulled from Notion Dec 27, 2026</footer>
 </div>
-<div class="detail" id="r443302d391c0">
+<div class="detail" id="r443302d39948">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Spicy Marg Oysters</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">easy</span><span class="pill">cold</span><span class="pill">sides</span></div>
+   <p>Source: James Sharp (@j_sharp_chef), <a href="https://www.instagram.com/reel/Dhbg4Bwx3xx/" target="_blank" rel="noopener">Instagram reel</a></p>
+<div class="note"><span class="note-i">💡</span><div>The reel gives no amounts and no written method. Ingredients and steps below are read from the video (inferred), so season to taste. Servings (4, from 12 oysters) and time (30 min) are estimates.</div></div>
+<h3 class="sec">Creator&#x27;s words</h3>
+<p>Caption: 101 Oysters. Spicy margs, an absolute banger!! Enjoy!!</p>
+<p>Voiceover: These are some very nice oysters made with spicy margarita, cucumber, jalapeno, chili, and coriander salsa. Enjoy.</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sec">Salsa and oysters</h3>
+<ul class="rl"><li>Fresh oysters</li><li>Cucumber</li><li>Jalapeño</li><li>Red chilli</li><li>Shallot</li><li>Fresh coriander (cilantro)</li><li>Lime juice</li><li>Flaky salt</li><li>Olive oil (appears to be, from the video)</li><li>Tajín</li></ul>
+<h3 class="sec">Spicy margarita</h3>
+<ul class="rl"><li>Tequila (appears to be, label not readable)</li><li>A second bottle, likely a sweetener or orange liqueur (label not readable)</li><li>Lime juice</li><li>Coriander and jalapeño</li><li>Ice</li><li>Tajín or chilli salt, for the rim</li><li>A whole red chilli, to garnish</li></ul>
+<h3 class="sec">Steps (inferred from the video)</h3>
+<h3 class="sec">Salsa and oysters</h3>
+<ol class="rl"><li>Cut the cucumber into small dice, using mostly the green outer part.</li><li>Finely dice the shallot, jalapeño and red chilli, and chop the coriander.</li><li>Mix with lime juice, olive oil, flaky salt and a good shake of Tajín.</li><li>Shuck the oysters and set them on a plate over salt.</li><li>Spoon the salsa and its juices over each oyster.</li></ol>
+<h3 class="sec">Spicy margarita</h3>
+<ol class="rl"><li>Add tequila, the sweetener or liqueur, lime juice, coriander and jalapeño to a shaker with ice.</li><li>Shake hard.</li><li>Rim a glass with Tajín or chilli salt and fill with ice.</li><li>Strain in the drink, garnish with coriander and a red chilli, and serve with the oysters.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">seafood</span><span>fresh oysters</span></div><div class="shop-row"><span class="shop-k">produce</span><span>cucumber, jalapeño, red chilli, shallot, fresh coriander (cilantro), limes</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>flaky salt, olive oil, Tajín, ice</span></div><div class="shop-row"><span class="shop-k">drinks</span><span>tequila, sweetener or orange liqueur</span></div></details>
+   <p class="src">From James Sharp (@j_sharp_chef) Instagram reel: https://www.instagram.com/reel/Dhbg4Bwx3xx/ . The creator gives no amounts, method or times; ingredients and steps are read from the video. Contains raw shellfish.</p>
+   <a class="notion" href="https://app.notion.com/p/Spicy-Marg-Oysters-443302d3e37681c5ab56f7a7092b9948" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r443302d391c0">
  <div class="sheet">
   <a class="close" href="#top" aria-label="Close">&#10005;</a>
   <div class="hero"><div class="heroimg"></div></div>
