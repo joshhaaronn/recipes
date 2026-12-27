@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="theme-color" content="#faf7f2">
+<title>Josh's Recipes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#faf7f2;--card:#fff;--ink:#1d1a16;--mut:#8a8073;--line:#e8e1d6;--acc:#b8502a}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:48px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px}
+header{padding:26px 0 8px}
+header h1{font:600 30px/1.1 ui-serif,Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+header p{color:var(--mut);font-size:13px;margin-top:5px}
+.bar{display:flex;gap:7px;overflow-x:auto;padding:14px 14px 12px;margin:0 -14px;scrollbar-width:none;position:sticky;top:0;background:linear-gradient(var(--bg) 72%,rgba(250,247,242,0));z-index:5}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:500;color:#4a443c}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding-top:4px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr);gap:20px 16px}}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(30,25,18,.04)}
+.ph-wrap{aspect-ratio:4/3;background:#efe9e0;overflow:hidden}
+.ph{display:block;width:100%;height:100%;object-fit:cover}
+.noimg{display:flex;align-items:center;justify-content:center;font-size:30px}
+.card-b{padding:10px 11px 12px;min-height:70px}
+.card-b h2{font:600 15px/1.28 ui-serif,Georgia,serif;letter-spacing:-.005em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{color:var(--mut);font-size:12px;margin-top:5px}
+.meta.big{font-size:13.5px;margin-top:8px}
+.f{position:absolute;top:0;left:0;width:0;height:0;overflow:hidden}
+.wrap{position:relative}
+/* detail */
+.detail{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;opacity:0;pointer-events:none;transform:translateY(14px)}
+.detail:target{opacity:1;pointer-events:auto;transform:none;transition:opacity .18s ease,transform .18s ease}
+html:has(.detail:target){overflow:hidden}
+.sheet{max-width:720px;margin:0 auto;padding-bottom:60px}
+.hero{aspect-ratio:16/10;background:#efe9e0}
+.heroimg{width:100%;height:100%;background-size:cover;background-position:center}
+.close{position:fixed;top:14px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:3}
+.dbody{padding:20px 16px 0}
+.dbody h1{font:600 26px/1.15 ui-serif,Georgia,serif;letter-spacing:-.015em}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.pill{font-size:11.5px;letter-spacing:.02em;text-transform:lowercase;background:#f0e9dd;color:#6d6252;border-radius:999px;padding:4px 9px}
+.dbody h3.sec{font:600 12px/1 -apple-system,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.dbody h3.sub{font:600 15px/1.3 ui-serif,Georgia,serif;margin:18px 0 7px}
+.rl{margin:0 0 4px;padding-left:0;list-style:none}
+ul.rl li{position:relative;padding:6px 0 6px 18px;border-bottom:1px solid rgba(232,225,214,.7);font-size:15.5px}
+ul.rl li:before{content:"";position:absolute;left:3px;top:14px;width:5px;height:5px;border-radius:50%;background:#cbbfae}
+ol.rl{counter-reset:s}
+ol.rl li{counter-increment:s;position:relative;padding:0 0 16px 34px;font-size:15.5px;line-height:1.55}
+ol.rl li:before{content:counter(s);position:absolute;left:0;top:1px;width:23px;height:23px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.dbody p{margin:8px 0;font-size:15.5px}
+.note{display:flex;gap:9px;background:#f3ede3;border-radius:11px;padding:12px 13px;margin:14px 0;font-size:14.5px;line-height:1.45;color:#5c5346}
+.note-i{flex:0 0 auto}
+.shop{margin:22px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.shop summary{padding:13px 14px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--acc);cursor:pointer}
+.shop-row{display:flex;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:14.5px}
+.shop-k{flex:0 0 74px;color:var(--mut);font-size:12.5px;text-transform:capitalize;padding-top:2px}
+.src{color:var(--mut);font-size:13px;margin-top:20px;font-style:italic}
+.notion{display:inline-block;margin-top:22px;font-size:14px;color:var(--acc);font-weight:500}
+footer{color:var(--mut);font-size:12px;text-align:center;padding:34px 0 10px}
+
+#t-vegan:target ~ .grid .card:not([data-tags~="vegan"]){display:none}
+#t-vegan:target ~ .bar .chip[href="#t-vegan"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-dinner:target ~ .grid .card:not([data-tags~="dinner"]){display:none}
+#t-dinner:target ~ .bar .chip[href="#t-dinner"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-spicy:target ~ .grid .card:not([data-tags~="spicy"]){display:none}
+#t-spicy:target ~ .bar .chip[href="#t-spicy"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-tofu:target ~ .grid .card:not([data-tags~="tofu"]){display:none}
+#t-tofu:target ~ .bar .chip[href="#t-tofu"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-lunch:target ~ .grid .card:not([data-tags~="lunch"]){display:none}
+#t-lunch:target ~ .bar .chip[href="#t-lunch"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-comfort-food:target ~ .grid .card:not([data-tags~="comfort-food"]){display:none}
+#t-comfort-food:target ~ .bar .chip[href="#t-comfort-food"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-high-protein:target ~ .grid .card:not([data-tags~="high-protein"]){display:none}
+#t-high-protein:target ~ .bar .chip[href="#t-high-protein"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-quick:target ~ .grid .card:not([data-tags~="quick"]){display:none}
+#t-quick:target ~ .bar .chip[href="#t-quick"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-easy:target ~ .grid .card:not([data-tags~="easy"]){display:none}
+#t-easy:target ~ .bar .chip[href="#t-easy"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-cold:target ~ .grid .card:not([data-tags~="cold"]){display:none}
+#t-cold:target ~ .bar .chip[href="#t-cold"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-vegetarian:target ~ .grid .card:not([data-tags~="vegetarian"]){display:none}
+#t-vegetarian:target ~ .bar .chip[href="#t-vegetarian"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-noodles:target ~ .grid .card:not([data-tags~="noodles"]){display:none}
+#t-noodles:target ~ .bar .chip[href="#t-noodles"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-sides:target ~ .grid .card:not([data-tags~="sides"]){display:none}
+#t-sides:target ~ .bar .chip[href="#t-sides"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-salad:target ~ .grid .card:not([data-tags~="salad"]){display:none}
+#t-salad:target ~ .bar .chip[href="#t-salad"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-meal-prep:target ~ .grid .card:not([data-tags~="meal-prep"]){display:none}
+#t-meal-prep:target ~ .bar .chip[href="#t-meal-prep"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-bowl:target ~ .grid .card:not([data-tags~="bowl"]){display:none}
+#t-bowl:target ~ .bar .chip[href="#t-bowl"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-breakfast:target ~ .grid .card:not([data-tags~="breakfast"]){display:none}
+#t-breakfast:target ~ .bar .chip[href="#t-breakfast"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-thai:target ~ .grid .card:not([data-tags~="thai"]){display:none}
+#t-thai:target ~ .bar .chip[href="#t-thai"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-soup:target ~ .grid .card:not([data-tags~="soup"]){display:none}
+#t-soup:target ~ .bar .chip[href="#t-soup"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-chinese:target ~ .grid .card:not([data-tags~="chinese"]){display:none}
+#t-chinese:target ~ .bar .chip[href="#t-chinese"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-korean:target ~ .grid .card:not([data-tags~="korean"]){display:none}
+#t-korean:target ~ .bar .chip[href="#t-korean"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-wrap:target ~ .grid .card:not([data-tags~="wrap"]){display:none}
+#t-wrap:target ~ .bar .chip[href="#t-wrap"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-staples:target ~ .grid .card:not([data-tags~="staples"]){display:none}
+#t-staples:target ~ .bar .chip[href="#t-staples"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-mexican:target ~ .grid .card:not([data-tags~="mexican"]){display:none}
+#t-mexican:target ~ .bar .chip[href="#t-mexican"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-no-cook:target ~ .grid .card:not([data-tags~="no-cook"]){display:none}
+#t-no-cook:target ~ .bar .chip[href="#t-no-cook"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-japanese:target ~ .grid .card:not([data-tags~="japanese"]){display:none}
+#t-japanese:target ~ .bar .chip[href="#t-japanese"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-curry:target ~ .grid .card:not([data-tags~="curry"]){display:none}
+#t-curry:target ~ .bar .chip[href="#t-curry"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-rice:target ~ .grid .card:not([data-tags~="rice"]){display:none}
+#t-rice:target ~ .bar .chip[href="#t-rice"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-braised:target ~ .grid .card:not([data-tags~="braised"]){display:none}
+#t-braised:target ~ .bar .chip[href="#t-braised"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-bang-bang:target ~ .grid .card:not([data-tags~="bang-bang"]){display:none}
+#t-bang-bang:target ~ .bar .chip[href="#t-bang-bang"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-caesar:target ~ .grid .card:not([data-tags~="caesar"]){display:none}
+#t-caesar:target ~ .bar .chip[href="#t-caesar"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-budget:target ~ .grid .card:not([data-tags~="budget"]){display:none}
+#t-budget:target ~ .bar .chip[href="#t-budget"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-summer:target ~ .grid .card:not([data-tags~="summer"]){display:none}
+#t-summer:target ~ .bar .chip[href="#t-summer"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#t-tacos:target ~ .grid .card:not([data-tags~="tacos"]){display:none}
+#t-tacos:target ~ .bar .chip[href="#t-tacos"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#r443302d39948:target .heroimg{background-image:url(img/r443302d39948-h-dea55abc.webp)}
+#r443302d391c0:target .heroimg{background-image:url(img/r443302d391c0-h-995feaa4.webp)}
+#r427302d3103b:target .heroimg{background-image:url(img/r427302d3103b-h-75d9da54.webp)}
+#r427302d3d840:target .heroimg{background-image:url(img/r427302d3d840-h-118bdbb1.webp)}
+#r425302d30135:target .heroimg{background-image:url(img/r425302d30135-h-4806b66d.webp)}
+#r41e302d3d53b:target .heroimg{background-image:url(img/r41e302d3d53b-h-9842efc9.webp)}
+#r40b302d316d2:target .heroimg{background-image:url(img/r40b302d316d2-h-41eb877e.webp)}
+#r40a302d39e0f:target .heroimg{background-image:url(img/r40a302d39e0f-h-e9ce1b43.webp)}
+#r409302d3e0ca:target .heroimg{background-image:url(img/r409302d3e0ca-h-19bf09d4.webp)}
+#r404302d30469:target .heroimg{background-image:url(img/r404302d30469-h-86bd86b3.webp)}
+#r3e9302d31379:target .heroimg{background-image:url(img/r3e9302d31379-h-7221ab65.webp)}
+#r3e9302d3517f:target .heroimg{background-image:url(img/r3e9302d3517f-h-4f57e89a.webp)}
+#r3e2302d3b129:target .heroimg{background-image:url(img/r3e2302d3b129-h-7b81b0d0.webp)}
+#r3e1302d31990:target .heroimg{background-image:url(img/r3e1302d31990-h-451f45f9.webp)}
+#r3e0302d31b3f:target .heroimg{background-image:url(img/r3e0302d31b3f-h-2be1eef9.webp)}
+#r3e0302d36298:target .heroimg{background-image:url(img/r3e0302d36298-h-6ef88058.webp)}
+#r3d8302d3ba43:target .heroimg{background-image:url(img/r3d8302d3ba43-h-0787008b.webp)}
+#r3ce302d337c7:target .heroimg{background-image:url(img/r3ce302d337c7-h-9fe273e1.webp)}
+#r3ce302d328ff:target .heroimg{background-image:url(img/r3ce302d328ff-h-682d9540.webp)}
+#r3c5302d354cd:target .heroimg{background-image:url(img/r3c5302d354cd-h-01f140a2.webp)}
+#r3c5302d313e0:target .heroimg{background-image:url(img/r3c5302d313e0-h-5ab50853.webp)}
+#r3c5302d3f8dc:target .heroimg{background-image:url(img/r3c5302d3f8dc-h-2397f9f0.webp)}
+#r3c2302d3f3d0:target .heroimg{background-image:url(img/r3c2302d3f3d0-h-1b6c29e2.webp)}
+#r3be302d3d1ef:target .heroimg{background-image:url(img/r3be302d3d1ef-h-0b398d53.webp)}
+#r3bd302d377b3:target .heroimg{background-image:url(img/r3bd302d377b3-h-ff8959ac.webp)}
+#r3bc302d30ed5:target .heroimg{background-image:url(img/r3bc302d30ed5-h-d814caa7.webp)}
+#r3bc302d3b33a:target .heroimg{background-image:url(img/r3bc302d3b33a-h-22263a92.webp)}
+#r3bc302d327ef:target .heroimg{background-image:url(img/r3bc302d327ef-h-2766cd41.webp)}
+#r3bc302d35a64:target .heroimg{background-image:url(img/r3bc302d35a64-h-fa366cde.webp)}
+#r3b9302d3817c:target .heroimg{background-image:url(img/r3b9302d3817c-h-b4509263.webp)}
+#r3aa302d3153f:target .heroimg{background-image:url(img/r3aa302d3153f-h-5bd82eab.webp)}
+#r3a9302d3e560:target .heroimg{background-image:url(img/r3a9302d3e560-h-be5201e7.webp)}
+#r3a8302d38bc5:target .heroimg{background-image:url(img/r3a8302d38bc5-h-877f9150.webp)}
+#r3a2302d3dcd6:target .heroimg{background-image:url(img/r3a2302d3dcd6-h-10439883.webp)}
+#r3a2302d3dd1d:target .heroimg{background-image:url(img/r3a2302d3dd1d-h-951e4b6f.webp)}
+#r339302d35f81:target .heroimg{background-image:url(img/r339302d35f81-h-733a29ef.webp)}
+#r338302d33958:target .heroimg{background-image:url(img/r338302d33958-h-ca7a89e7.webp)}
+#r338302d33e1f:target .heroimg{background-image:url(img/r338302d33e1f-h-6d48c64e.webp)}
+#r338302d3da97:target .heroimg{background-image:url(img/r338302d3da97-h-792eaf96.webp)}
+#r338302d3194a:target .heroimg{background-image:url(img/r338302d3194a-h-b976f492.webp)}
+#r338302d31223:target .heroimg{background-image:url(img/r338302d31223-h-6fa3fbc6.webp)}
+#r338302d3ae01:target .heroimg{background-image:url(img/r338302d3ae01-h-149ac142.webp)}
+#r338302d33c42:target .heroimg{background-image:url(img/r338302d33c42-h-77f5bad4.webp)}
+#r338302d3c376:target .heroimg{background-image:url(img/r338302d3c376-h-7e04fda5.webp)}
+#r338302d3105c:target .heroimg{background-image:url(img/r338302d3105c-h-71bc20a8.webp)}
+#r338302d39c8f:target .heroimg{background-image:url(img/r338302d39c8f-h-46b8dbd1.webp)}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header><h1>Recipes</h1><p>46 recipes &middot; from your Notion hub</p></header>
+<span class="f" id="all"></span><span class="f" id="t-vegan"></span><span class="f" id="t-dinner"></span><span class="f" id="t-spicy"></span><span class="f" id="t-tofu"></span><span class="f" id="t-lunch"></span><span class="f" id="t-comfort-food"></span><span class="f" id="t-high-protein"></span><span class="f" id="t-quick"></span><span class="f" id="t-easy"></span><span class="f" id="t-cold"></span><span class="f" id="t-vegetarian"></span><span class="f" id="t-noodles"></span><span class="f" id="t-sides"></span><span class="f" id="t-salad"></span><span class="f" id="t-meal-prep"></span><span class="f" id="t-bowl"></span><span class="f" id="t-breakfast"></span><span class="f" id="t-thai"></span><span class="f" id="t-soup"></span><span class="f" id="t-chinese"></span><span class="f" id="t-korean"></span><span class="f" id="t-wrap"></span><span class="f" id="t-staples"></span><span class="f" id="t-mexican"></span><span class="f" id="t-no-cook"></span><span class="f" id="t-japanese"></span><span class="f" id="t-curry"></span><span class="f" id="t-rice"></span><span class="f" id="t-braised"></span><span class="f" id="t-bang-bang"></span><span class="f" id="t-caesar"></span><span class="f" id="t-budget"></span><span class="f" id="t-summer"></span><span class="f" id="t-tacos"></span>
+<div class="bar"><a class="chip" href="#all">All</a><a class="chip" href="#t-vegan">vegan</a><a class="chip" href="#t-dinner">dinner</a><a class="chip" href="#t-spicy">spicy</a><a class="chip" href="#t-tofu">tofu</a><a class="chip" href="#t-lunch">lunch</a><a class="chip" href="#t-comfort-food">comfort food</a><a class="chip" href="#t-high-protein">high protein</a><a class="chip" href="#t-quick">quick</a><a class="chip" href="#t-easy">easy</a><a class="chip" href="#t-cold">cold</a><a class="chip" href="#t-vegetarian">vegetarian</a><a class="chip" href="#t-noodles">noodles</a><a class="chip" href="#t-sides">sides</a><a class="chip" href="#t-salad">salad</a><a class="chip" href="#t-meal-prep">meal prep</a><a class="chip" href="#t-bowl">bowl</a><a class="chip" href="#t-breakfast">breakfast</a><a class="chip" href="#t-thai">thai</a><a class="chip" href="#t-soup">soup</a><a class="chip" href="#t-chinese">chinese</a><a class="chip" href="#t-korean">korean</a><a class="chip" href="#t-wrap">wrap</a><a class="chip" href="#t-staples">staples</a><a class="chip" href="#t-mexican">mexican</a><a class="chip" href="#t-no-cook">no cook</a><a class="chip" href="#t-japanese">japanese</a><a class="chip" href="#t-curry">curry</a><a class="chip" href="#t-rice">rice</a><a class="chip" href="#t-braised">braised</a><a class="chip" href="#t-bang-bang">bang bang</a><a class="chip" href="#t-caesar">caesar</a><a class="chip" href="#t-budget">budget</a><a class="chip" href="#t-summer">summer</a><a class="chip" href="#t-tacos">tacos</a></div>
+<div class="grid">
+<a class="card" href="#r443302d39948" data-tags="easy cold sides">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r443302d39948-t-90f09a4b.webp"></div>
+  <div class="card-b"><h2>Spicy Marg Oysters</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r443302d391c0" data-tags="easy cold sides">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r443302d391c0-t-31817a82.webp"></div>
+  <div class="card-b"><h2>Summer Oyster Toppings, Three Ways</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r427302d3103b" data-tags="vegan dinner comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r427302d3103b-t-cb2d1124.webp"></div>
+  <div class="card-b"><h2>Dumpling Bake (Coconut Red Curry)</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r427302d3d840" data-tags="thai soup tofu dinner vegetarian">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r427302d3d840-t-3bf7ca24.webp"></div>
+  <div class="card-b"><h2>Easy Tom Kha (Thai Coconut Soup with Tofu)</h2><div class="meta">60 min · serves 6</div></div>
+</a><a class="card" href="#r425302d30135" data-tags="mexican no-cook spicy cold">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r425302d30135-t-06a1d824.webp"></div>
+  <div class="card-b"><h2>Michelada Oysters</h2><div class="meta">35 min · serves 4</div></div>
+</a><a class="card" href="#r41e302d3d53b" data-tags="vegan lunch tofu comfort-food high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r41e302d3d53b-t-9044a57d.webp"></div>
+  <div class="card-b"><h2>Vegan Pastrami Tofu Sandwich</h2><div class="meta">serves 4</div></div>
+</a><a class="card" href="#r40b302d316d2" data-tags="vegan dinner spicy comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r40b302d316d2-t-7fdde0c2.webp"></div>
+  <div class="card-b"><h2>Thug Kitchen Bean and Beer Chili</h2><div class="meta">60 min · serves 6</div></div>
+</a><a class="card" href="#r40a302d39e0f" data-tags="vegan japanese soup tofu dinner">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r40a302d39e0f-t-34c1f6d5.webp"></div>
+  <div class="card-b"><h2>Mille-Feuille Nabe (Japanese Hotpot)</h2><div class="meta">35 min · serves 4</div></div>
+</a><a class="card" href="#r409302d3e0ca" data-tags="mexican no-cook spicy cold">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r409302d3e0ca-t-1089863a.webp"></div>
+  <div class="card-b"><h2>Oyster Agua Chiles</h2><div class="meta">80 min · serves 4</div></div>
+</a><a class="card" href="#r404302d30469" data-tags="vegan dinner spicy comfort-food tofu">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r404302d30469-t-b2e1a2bb.webp"></div>
+  <div class="card-b"><h2>Kimchi Jjigae (Vegan)</h2><div class="meta">50 min · serves 3</div></div>
+</a><a class="card" href="#r3e9302d31379" data-tags="vegan dinner tofu noodles spicy chinese">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e9302d31379-t-5cc23588.webp"></div>
+  <div class="card-b"><h2>Kung Pao Tofu Noodles</h2><div class="meta">25 min · serves 2</div></div>
+</a><a class="card" href="#r3e9302d3517f" data-tags="dinner soup comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e9302d3517f-t-6a927a3d.webp"></div>
+  <div class="card-b"><h2>Dill Pickle Soup (Polish Zuppa Ogórkowa)</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r3e2302d3b129" data-tags="vegan dinner spicy comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e2302d3b129-t-6e9993bb.webp"></div>
+  <div class="card-b"><h2>Poblano Lentil Soup</h2><div class="meta">70 min · serves 4</div></div>
+</a><a class="card" href="#r3e1302d31990" data-tags="vegan dinner tofu spicy rice comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e1302d31990-t-ad35d427.webp"></div>
+  <div class="card-b"><h2>Crispy Ginger Tofu Coconut Curry Brothy Rice</h2><div class="meta">60 min · serves 4</div></div>
+</a><a class="card" href="#r3e0302d31b3f" data-tags="vegan dinner noodles quick easy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e0302d31b3f-t-1b89e57a.webp"></div>
+  <div class="card-b"><h2>San Francisco Style Garlic Noodles</h2><div class="meta">20 min · serves 2</div></div>
+</a><a class="card" href="#r3e0302d36298" data-tags="vegan tofu chinese spicy dinner">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3e0302d36298-t-62e0cc02.webp"></div>
+  <div class="card-b"><h2>Vegan Mapo Tofu</h2><div class="meta">vegan</div></div>
+</a><a class="card" href="#r3d8302d3ba43" data-tags="vegan korean wrap high-protein dinner">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3d8302d3ba43-t-8cce41fe.webp"></div>
+  <div class="card-b"><h2>Korean Crispy Tempeh + Chickpea Wraps</h2><div class="meta">40 min · serves 2</div></div>
+</a><a class="card" href="#r3ce302d337c7" data-tags="vegan dinner tofu noodles japanese easy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3ce302d337c7-t-80826712.webp"></div>
+  <div class="card-b"><h2>Easy Miso Ramen</h2><div class="meta">30 min · serves 2</div></div>
+</a><a class="card" href="#r3ce302d328ff" data-tags="vegan dinner tofu high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3ce302d328ff-t-07a833c6.webp"></div>
+  <div class="card-b"><h2>Sweet &amp; Sour Tofu</h2><div class="meta">40 min · serves 3</div></div>
+</a><a class="card" href="#r3c5302d354cd" data-tags="vegan easy sides staples">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3c5302d354cd-t-03ead3a2.webp"></div>
+  <div class="card-b"><h2>Classic Mignonette</h2><div class="meta">50 min · serves 8</div></div>
+</a><a class="card" href="#r3c5302d313e0" data-tags="vegan salad lunch dinner high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3c5302d313e0-t-9ef68f65.webp"></div>
+  <div class="card-b"><h2>Spinach Salad with Blackened Chickpeas</h2><div class="meta">125 min · serves 4</div></div>
+</a><a class="card" href="#r3c5302d3f8dc" data-tags="vegan noodles tofu dinner comfort-food">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3c5302d3f8dc-t-3eda3628.webp"></div>
+  <div class="card-b"><h2>Malaysian Hokkien Mee</h2><div class="meta">30 min · serves 4</div></div>
+</a><a class="card" href="#r3c2302d3f3d0" data-tags="vegan tofu wrap dinner spicy high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3c2302d3f3d0-t-ce5ac306.webp"></div>
+  <div class="card-b"><h2>Tofu Cajun Fajita Burrito</h2><div class="meta">50 min · serves 4</div></div>
+</a><a class="card" href="#r3be302d3d1ef" data-tags="korean sides lunch high-protein spicy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3be302d3d1ef-t-c4255300.webp"></div>
+  <div class="card-b"><h2>Mayak Eggs (Korean Marinated Eggs)</h2><div class="meta">15 min · serves 2</div></div>
+</a><a class="card" href="#r3bd302d377b3" data-tags="salad spicy high-protein thai">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3bd302d377b3-t-16513555.webp"></div>
+  <div class="card-b"><h2>Crack Sauce Crispy Rice Salad</h2><div class="meta">serves 3</div></div>
+</a><a class="card" href="#r3bc302d30ed5" data-tags="noodles korean spicy cold lunch vegan">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3bc302d30ed5-t-7c30d786.webp"></div>
+  <div class="card-b"><h2>Spicy Korean Cold Noodles</h2><div class="meta">noodles</div></div>
+</a><a class="card" href="#r3bc302d3b33a" data-tags="tofu chinese braised dinner vegan">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3bc302d3b33a-t-06abe396.webp"></div>
+  <div class="card-b"><h2>Chinese Braised Tofu with Green Onion (Scallion Tofu)</h2><div class="meta">20 min · serves 2</div></div>
+</a><a class="card" href="#r3bc302d327ef" data-tags="tofu bang-bang spicy dinner vegan">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3bc302d327ef-t-faf97ca4.webp"></div>
+  <div class="card-b"><h2>Bang Bang Tofu</h2><div class="meta">tofu</div></div>
+</a><a class="card" href="#r3bc302d35a64" data-tags="tofu wrap caesar lunch vegan">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3bc302d35a64-t-cc009402.webp"></div>
+  <div class="card-b"><h2>Crispy Tofu Caesar Wrap</h2><div class="meta">tofu</div></div>
+</a><a class="card" href="#r3b9302d3817c" data-tags="tofu thai curry lunch budget">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3b9302d3817c-t-b5e0a43e.webp"></div>
+  <div class="card-b"><h2>Silken Tofu Shiitake Thai Curry with Coconut Rice</h2><div class="meta">serves 2</div></div>
+</a><a class="card" href="#r3aa302d3153f" data-tags="vegetarian lunch comfort-food quick">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3aa302d3153f-t-172b9b4e.webp"></div>
+  <div class="card-b"><h2>Za&#x27;atar Green Olive Grilled Cheese</h2><div class="meta">15 min · serves 1</div></div>
+</a><a class="card" href="#r3a9302d3e560" data-tags="vegan tofu easy summer">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3a9302d3e560-t-1df97b5d.webp"></div>
+  <div class="card-b"><h2>Mapo Tofu Udon</h2><div class="meta">vegan</div></div>
+</a><a class="card" href="#r3a8302d38bc5" data-tags="salad spicy meal-prep">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3a8302d38bc5-t-31f6b249.webp"></div>
+  <div class="card-b"><h2>Crispy Miso Smashed Potato Salad</h2><div class="meta">45 min · serves 4</div></div>
+</a><a class="card" href="#r3a2302d3dcd6" data-tags="vegan lunch high-protein tofu">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3a2302d3dcd6-t-dd95d1d3.webp"></div>
+  <div class="card-b"><h2>Tofu Burrata Sandwich</h2><div class="meta">35 min · serves 2</div></div>
+</a><a class="card" href="#r3a2302d3dd1d" data-tags="vegan dinner spicy comfort-food tofu">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r3a2302d3dd1d-t-17916e30.webp"></div>
+  <div class="card-b"><h2>Spicy Doenjang Jjigae (Korean Soybean Stew)</h2><div class="meta">30 min · serves 6</div></div>
+</a><a class="card" href="#r339302d35f81" data-tags="vegan lunch dinner bowl high-protein meal-prep">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r339302d35f81-t-4c0b4ee1.webp"></div>
+  <div class="card-b"><h2>Sautéed Lentil Bowl</h2><div class="meta">35 min · serves 2</div></div>
+</a><a class="card" href="#r338302d33958" data-tags="vegetarian breakfast quick staples">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d33958-t-2d18fcb4.webp"></div>
+  <div class="card-b"><h2>Bagel with Cream Cheese</h2><div class="meta">5 min · serves 1</div></div>
+</a><a class="card" href="#r338302d33e1f" data-tags="vegan breakfast quick staples">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d33e1f-t-8a46e9df.webp"></div>
+  <div class="card-b"><h2>Breakfast Smoothie</h2><div class="meta">5 min · serves 1</div></div>
+</a><a class="card" href="#r338302d3da97" data-tags="vegan breakfast comfort-food spicy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d3da97-t-0d59f445.webp"></div>
+  <div class="card-b"><h2>Jalapeño Tofu Breakfast Burrito</h2><div class="meta">35 min · serves 4</div></div>
+</a><a class="card" href="#r338302d3194a" data-tags="vegan breakfast tacos spicy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d3194a-t-1829d756.webp"></div>
+  <div class="card-b"><h2>Jalapeño Tofu Breakfast Tacos</h2><div class="meta">35 min · serves 4</div></div>
+</a><a class="card" href="#r338302d31223" data-tags="vegan lunch salad quick high-protein meal-prep">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d31223-t-f4c31694.webp"></div>
+  <div class="card-b"><h2>Erewhon Copycat Kale &amp; White Bean Salad</h2><div class="meta">10 min · serves 2</div></div>
+</a><a class="card" href="#r338302d3ae01" data-tags="vegan dinner quick spicy high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d3ae01-t-a143f0d2.webp"></div>
+  <div class="card-b"><h2>20 Min Thai Basil Tofu</h2><div class="meta">20 min · serves 2</div></div>
+</a><a class="card" href="#r338302d33c42" data-tags="vegetarian lunch dinner bowl high-protein">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d33c42-t-f9506d9d.webp"></div>
+  <div class="card-b"><h2>Sushi Bowl with Kimchi Protein Sauce</h2><div class="meta">25 min · serves 2</div></div>
+</a><a class="card" href="#r338302d3c376" data-tags="vegetarian lunch dinner bowl quick">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d3c376-t-bb893ec6.webp"></div>
+  <div class="card-b"><h2>Vegan Burrito Bowl with Chipotle Yogurt Sauce</h2><div class="meta">30 min · serves 2</div></div>
+</a><a class="card" href="#r338302d3105c" data-tags="vegan dinner curry comfort-food spicy">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d3105c-t-5ca29c8f.webp"></div>
+  <div class="card-b"><h2>Potato &amp; Chickpea Curry</h2><div class="meta">75 min · serves 4</div></div>
+</a><a class="card" href="#r338302d39c8f" data-tags="vegan lunch dinner bowl meal-prep">
+  <div class="ph-wrap"><img class="ph" loading="lazy" decoding="async" width="480" height="360" alt="" src="img/r338302d39c8f-t-515844b4.webp"></div>
+  <div class="card-b"><h2>Mediterranean Quinoa Bowl with Tofu Feta</h2><div class="meta">40 min · serves 2</div></div>
+</a>
+</div>
+<footer>Mockup &middot; pulled from Notion Dec 27, 2026</footer>
+</div>
+<div class="detail" id="r443302d39948">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Spicy Marg Oysters</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">easy</span><span class="pill">cold</span><span class="pill">sides</span></div>
+   <p>Source: James Sharp (@j_sharp_chef), <a href="https://www.instagram.com/reel/Dhbg4Bwx3xx/" target="_blank" rel="noopener">Instagram reel</a></p>
+<div class="note"><span class="note-i">💡</span><div>The reel gives no amounts and no written method. Ingredients and steps below are read from the video (inferred), so season to taste. Servings (4, from 12 oysters) and time (30 min) are estimates.</div></div>
+<h3 class="sec">Creator&#x27;s words</h3>
+<p>Caption: 101 Oysters. Spicy margs, an absolute banger!! Enjoy!!</p>
+<p>Voiceover: These are some very nice oysters made with spicy margarita, cucumber, jalapeno, chili, and coriander salsa. Enjoy.</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sec">Salsa and oysters</h3>
+<ul class="rl"><li>Fresh oysters</li><li>Cucumber</li><li>Jalapeño</li><li>Red chilli</li><li>Shallot</li><li>Fresh coriander (cilantro)</li><li>Lime juice</li><li>Flaky salt</li><li>Olive oil (appears to be, from the video)</li><li>Tajín</li></ul>
+<h3 class="sec">Spicy margarita</h3>
+<ul class="rl"><li>Tequila (appears to be, label not readable)</li><li>A second bottle, likely a sweetener or orange liqueur (label not readable)</li><li>Lime juice</li><li>Coriander and jalapeño</li><li>Ice</li><li>Tajín or chilli salt, for the rim</li><li>A whole red chilli, to garnish</li></ul>
+<h3 class="sec">Steps (inferred from the video)</h3>
+<h3 class="sec">Salsa and oysters</h3>
+<ol class="rl"><li>Cut the cucumber into small dice, using mostly the green outer part.</li><li>Finely dice the shallot, jalapeño and red chilli, and chop the coriander.</li><li>Mix with lime juice, olive oil, flaky salt and a good shake of Tajín.</li><li>Shuck the oysters and set them on a plate over salt.</li><li>Spoon the salsa and its juices over each oyster.</li></ol>
+<h3 class="sec">Spicy margarita</h3>
+<ol class="rl"><li>Add tequila, the sweetener or liqueur, lime juice, coriander and jalapeño to a shaker with ice.</li><li>Shake hard.</li><li>Rim a glass with Tajín or chilli salt and fill with ice.</li><li>Strain in the drink, garnish with coriander and a red chilli, and serve with the oysters.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">seafood</span><span>fresh oysters</span></div><div class="shop-row"><span class="shop-k">produce</span><span>cucumber, jalapeño, red chilli, shallot, fresh coriander (cilantro), limes</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>flaky salt, olive oil, Tajín, ice</span></div><div class="shop-row"><span class="shop-k">drinks</span><span>tequila, sweetener or orange liqueur</span></div></details>
+   <p class="src">From James Sharp (@j_sharp_chef) Instagram reel: https://www.instagram.com/reel/Dhbg4Bwx3xx/ . The creator gives no amounts, method or times; ingredients and steps are read from the video. Contains raw shellfish.</p>
+   <a class="notion" href="https://app.notion.com/p/Spicy-Marg-Oysters-443302d3e37681c5ab56f7a7092b9948" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r443302d391c0">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Summer Oyster Toppings, Three Ways</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">easy</span><span class="pill">cold</span><span class="pill">sides</span></div>
+   <p>Source: Maxwell (@maxwellcookswell), Instagram reel <a href="https://www.instagram.com/reel/DhEw5_9s1Kd/" target="_blank" rel="noopener">https://www.instagram.com/reel/DhEw5_9s1Kd/</a></p>
+<div class="note"><span class="note-i">💡</span><div>Makes 12 oysters, 4 of each topping. The caption gives ingredients only, so the steps below are inferred from the video.</div></div>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sec">Classic Mignonette</h3>
+<ul class="rl"><li>4 fresh oysters</li><li>150ml white wine vinegar</li><li>100g white sugar</li><li>50ml water</li><li>Pinch of whole black peppercorns</li><li>2 bay leaves</li><li>2 large shallots, finely diced</li></ul>
+<h3 class="sec">Mango &amp; Chilli</h3>
+<ul class="rl"><li>4 fresh oysters</li><li>1 slice of mango, finely diced</li><li>1 fresh chilli, finely diced</li><li>Juice of ½ lime</li><li>Handful of fresh parsley, finely chopped</li></ul>
+<h3 class="sec">Cucumber, Chilli &amp; Lime</h3>
+<ul class="rl"><li>4 fresh oysters</li><li>½ cucumber, finely diced</li><li>1 tsp Tajín seasoning</li><li>Juice of ½ lime</li><li>Handful of fresh chives, finely chopped</li><li>Dash of Tabasco sauce</li></ul>
+<h3 class="sec">Instructions (inferred from the video)</h3>
+<ol class="rl"><li>Mignonette: put the vinegar, sugar, water, peppercorns and bay leaves in a small pan and heat until the sugar dissolves. Let it cool.</li><li>Put the diced shallots in a bowl and spoon the cooled liquid over them.</li><li>Mango &amp; chilli: mix the mango, chilli, lime juice and parsley.</li><li>Cucumber, chilli &amp; lime: mix the cucumber, Tajín, lime juice, chives and Tabasco.</li><li>Cover a platter with crushed ice, shuck the oysters and nestle them on top.</li><li>Spoon one topping over each group of 4 oysters, finish with a grind of black pepper and serve cold.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">seafood</span><span>12 fresh oysters</span></div><div class="shop-row"><span class="shop-k">produce</span><span>shallots, mango, fresh chilli, limes, fresh parsley, cucumber, fresh chives</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white wine vinegar, white sugar, whole black peppercorns, bay leaves, Tajín seasoning, Tabasco sauce</span></div></details>
+   <p class="src">From Maxwell (@maxwellcookswell) Instagram reel: https://www.instagram.com/reel/DhEw5_9s1Kd/ . Ingredients transcribed verbatim from the reel caption; the caption gives no method, so the steps are inferred from the video. Creator gives no times: about 30 minutes is an estimate. Contains raw shellfish as written.</p>
+   <a class="notion" href="https://app.notion.com/p/Summer-Oyster-Toppings-Three-Ways-443302d3e37681c499fbeb25657691c0" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r427302d3103b">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Dumpling Bake (Coconut Red Curry)</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">comfort food</span></div>
+   <h3 class="sec">Instructions</h3><p>Whisk the coconut milk, red curry paste, minced garlic and soy sauce together. Add cilantro. Arrange frozen dumplings in a baking dish (inferred: single layer, not thawed) and pour the sauce over them. Bake uncovered at 400°F for 20 minutes. Top with green onion, chilli crunch and sesame seeds.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>2 cloves garlic, cilantro, green onion</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>1 can coconut milk, 2 tbsp red curry paste, 1/4 cup soy sauce, chilli crunch, sesame seeds</span></div><div class="shop-row"><span class="shop-k">freezer</span><span>frozen dumplings of choice (vegan)</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DgS4CiUtjWB/ (elena.lohse, &quot;dumpling bake, warm and cozy dish perfect for this time of year&quot;). Recipe is from the reel caption: 1 can coconut milk, 2 tbs red curry paste, 2 cloves minced garlic, 1/4 cup soy sauce, whisk, cilantro, frozen dumplings of choice, top with green onion, chilli crunch and sesame seeds, 400° for 20 minutes uncovered. Not stated in the caption: amount of cilantro, amount of dumplings, baking dish and whether to thaw (the method wording above is inferred). Servings and prep time are estimates. Dumplings of choice: pick vegan ones (many contain pork, chicken or shrimp). Check the chilli crunch label too.</p>
+   <a class="notion" href="https://app.notion.com/p/Dumpling-Bake-Coconut-Red-Curry-427302d3e37681d7a133c7c8cb13103b" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r427302d3d840">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Easy Tom Kha (Thai Coconut Soup with Tofu)</h1>
+   <div class="meta big">60 min · serves 6</div>
+   <div class="pills"><span class="pill">thai</span><span class="pill">soup</span><span class="pill">tofu</span><span class="pill">dinner</span><span class="pill">vegetarian</span></div>
+   <p>From 40 Aprons (Easy Tom Kha Gai by Cheryl Malik), tofu + vegetable stock version.</p>
+<p>Prep Time: 15 minutes</p>
+<p>Cook Time: 45 minutes</p>
+<p>Total Time: 60 minutes</p>
+<p>Servings: 6</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 tablespoon coconut oil</li><li>half of one onion, thinly sliced</li><li>2 cloves garlic, chopped</li><li>half of one red jalapeno pepper, sliced; or 1-3 Thai chiles, halved</li><li>3 ¼-inch slices galangal or ginger</li><li>1 lemongrass stalk, pounded with the side of a knife and cut into 2-inch long pieces</li><li>2 teaspoons red Thai curry paste</li><li>4 cups vegetable stock (Asian variety preferred)</li><li>4 cups unsweetened, full-fat coconut cream from a can; or full-fat unsweetened coconut milk</li><li>1-pound block firm or extra firm tofu (regular or silken), cut into bite-sized cubes</li><li>8 ounces white mushroom caps, sliced</li><li>1-2 tablespoons coconut sugar</li><li>1 ½ - 2 tablespoons fish sauce, plus more to taste (or soy sauce, to taste, for vegan)</li><li>2-3 tablespoons fresh lime juice</li><li>2-3 green onions, sliced thin</li><li>fresh cilantro, chopped, for garnish</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>In a medium pot, heat the coconut oil over medium heat. Add the onion, garlic, jalapeno or chile, galangal or ginger, lemongrass, and red curry paste and cook, stirring frequently, for 5 minutes, or until onions are softened. Add vegetable stock and bring to a boil. Reduce heat and simmer uncovered for 30 minutes.</li><li>Strain out the aromatics (the garlic, onions, lemongrass, and ginger) and discard. Add in coconut cream or milk, tofu, and mushrooms. Simmer until heated through, then add fish sauce (or soy sauce), coconut sugar, and lime juice, plus more of each to taste.</li><li>Cook 2 minutes, then ladle into serving bowls and top with sliced green onions and fresh cilantro.</li></ol>
+<h3 class="sec">Tips from the source</h3>
+<ul class="rl"><li>Use coconut cream or coconut milk. Coco Lopez, cream of coconut, and coconut creamer are not the same and will not work in this recipe.</li><li>Original uses 2 medium chicken breasts (about 1 pound) and chicken broth. To use shrimp, stir in 1 pound of raw shrimp instead and simmer until just cooked through and pink.</li><li>Whole30: use compliant broth, 2 tablespoons coconut aminos instead of coconut sugar, and Red Boat fish sauce.</li></ul>
+<h3 class="sec">Source</h3>
+<p>https://40aprons.com/tom-kha-soup-whole30/</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>half an onion, 2 cloves garlic, half a red jalapeño or 1-3 Thai chiles, ginger (or galangal), 1 lemongrass stalk, 8 oz white mushrooms, limes, green onions, cilantro</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>coconut oil, red Thai curry paste, 4 cups vegetable stock (Asian variety preferred), 4 cups unsweetened full-fat coconut cream or coconut milk (canned), coconut sugar, fish sauce (or soy sauce)</span></div><div class="shop-row"><span class="shop-k">fridge</span><span>1 lb firm or extra firm tofu</span></div></details>
+   <p class="src">Source: https://40aprons.com/tom-kha-soup-whole30/ (Easy Tom Kha Gai by Cheryl Malik). Josh&#x27;s version: the original uses 2 chicken breasts (about 1 lb) and chicken broth; per the creator&#x27;s own vegan option this uses a 1 lb block of firm or extra firm tofu cut into bite-sized cubes and vegetable stock instead. Creator&#x27;s notes: use coconut cream or coconut milk, not cream of coconut, Coco Lopez or coconut creamer. Shrimp option: stir in 1 lb raw shrimp instead of tofu and simmer until pink. Fully vegan: use soy sauce to taste instead of fish sauce. Whole30: compliant broth, 2 tbsp coconut aminos instead of coconut sugar, Red Boat fish sauce.</p>
+   <a class="notion" href="https://app.notion.com/p/Easy-Tom-Kha-Thai-Coconut-Soup-with-Tofu-427302d3e376810c8421cf5c8a69d840" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r425302d30135">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Michelada Oysters</h1>
+   <div class="meta big">35 min · serves 4</div>
+   <div class="pills"><span class="pill">mexican</span><span class="pill">no cook</span><span class="pill">spicy</span><span class="pill">cold</span></div>
+   <p>Source: Matthew Norman Broussard (@acooknamedmatt), via Instagram reel https://www.instagram.com/reel/DKdfpKuppDi/ . The reel points to his site for the full recipe; transcribed verbatim from https://acooknamedmatt.com/recipes/fresh-summer-oyster-recipe-with-clamato-michelada/</p>
+<p>💡 Makes 8-12 oysters, about 4 servings. The creator gives no times - allow about 20 minutes active plus 10-15 minutes marinating.</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sec">Michelada Mix</h3>
+<ul class="rl"><li>240 g clamato (1 cup)</li><li>60 g soy sauce (1/4 cup)</li><li>240 g non-alcoholic beer (1 cup) (Modelo lime NA or sub soda water)</li><li>40 g shallot, finely minced (1/4 cup)</li><li>15 to 30 g Valentina hot sauce (1 to 2 tbsp)</li><li>5 to 10 g Maggi seasoning (1 to 2 tsp)</li></ul>
+<h3 class="sec">Oysters</h3>
+<ul class="rl"><li>8 to 12 fresh oysters</li><li>Ice, for holding</li></ul>
+<h3 class="sec">Chive Ice</h3>
+<ul class="rl"><li>500 g ice (about 4 cups)</li><li>5 to 10 g chive powder (1 to 2 tbsp) (or fresh chives if needed)</li></ul>
+<h3 class="sec">Spice Rim</h3>
+<ul class="rl"><li>15 g sumac (1 tbsp)</li><li>15 g chili powder (1 tbsp)</li><li>15 g Korean chili flakes (1 tbsp)</li><li>3 g citric acid (1/2 tbsp) (or substitute lemon zest)</li><li>60 g kosher salt (1/4 cup)</li></ul>
+<h3 class="sec">Finish</h3>
+<ul class="rl"><li>Lime wedges</li><li>Fresh jalapeño, thinly sliced and rinsed in ice water</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Make the michelada mix: in a bowl, whisk together the clamato, soy sauce, non-alcoholic beer, minced shallot, Valentina and Maggi. Taste it. It should be salty, tangy, slightly spicy, and super refreshing.</li><li>Shuck the oysters: wrap each oyster in a towel on a stable surface, insert your knife into the hinge at a slight angle, twist gently until it pops, slide along the top shell to release, then cut the muscle from the bottom. Drop each oyster into the michelada mix and let them sit in the fridge for 10 to 15 minutes.</li><li>Make the chive ice: add ice to a food processor, add chive powder, and pulse until finely crushed. You get a bright green, super cold, slightly savory ice.</li><li>Make the spice rim: mix together the sumac, chili powder, Korean chili flakes, citric acid and kosher salt. This is a tajín-style rim but more layered and sharper.</li><li>Build the dish: spread the chive ice onto a chilled plate or bowl. Take each oyster shell and run lime along the edge, dip the rim into the spice mix, and place the oyster onto the ice.</li><li>Finish: spoon a little extra michelada mix over each oyster, add thin jalapeño slices (soaked in ice water for crunch and less heat), and finish with a lime wedge.</li></ol>
+<h3 class="sec">Notes (from the creator)</h3>
+<ul class="rl"><li>You can skip the beer and use soda water. Still great</li><li>Chive ice is optional but worth it</li><li>Do not over-marinate the oysters or you lose that fresh texture</li><li>Serve immediately. This is a cold, fresh, eat-now dish</li></ul>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">seafood</span><span>8-12 fresh oysters</span></div><div class="shop-row"><span class="shop-k">produce</span><span>shallot, limes, fresh jalapeño, fresh chives (or chive powder)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>clamato, soy sauce, non-alcoholic beer (Modelo lime NA or soda water), Valentina hot sauce, Maggi seasoning, sumac, chili powder, Korean chili flakes, citric acid (or lemon zest), kosher salt</span></div><div class="shop-row"><span class="shop-k">other</span><span>ice</span></div></details>
+   <p class="src">From Matthew Norman Broussard (@acooknamedmatt) Instagram reel: https://www.instagram.com/reel/DKdfpKuppDi/ . The reel points to his site for the recipe; transcribed verbatim from https://acooknamedmatt.com/recipes/fresh-summer-oyster-recipe-with-clamato-michelada/ . Creator gives no times: about 20 minutes active plus 10-15 minutes marinating. Contains raw shellfish as written.</p>
+   <a class="notion" href="https://app.notion.com/p/Michelada-Oysters-425302d3e3768102a70bfe87f1e30135" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r41e302d3d53b">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Vegan Pastrami Tofu Sandwich</h1>
+   <div class="meta big">serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">lunch</span><span class="pill">tofu</span><span class="pill">comfort food</span><span class="pill">high protein</span></div>
+   <p>Source: Jen Eats Plants (@jen.eats.plants), via Instagram reel https://www.instagram.com/reel/Dfh3AxrqGsb/ . Transcribed verbatim from the reel caption. Makes 4 sandwiches, fully vegan as written.</p>
+<p>this one is a vegan pastrami-style tofu sandwich with creamy coleslaw, russian dressing, vegan cheese + sweet pickles on sourdough</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">for the pastrami tofu</h3>
+<ul class="rl"><li>400g medium-firm tofu, sliced into medium-thin slices</li><li>2 tbsp black pepper</li><li>1 tbsp ground coriander</li><li>1 tsp mustard powder</li><li>1 tbsp brown sugar</li><li>1 tbsp paprika</li><li>2 tsp garlic powder</li><li>2 tsp onion powder</li></ul>
+<h3 class="sub">for the coleslaw</h3>
+<ul class="rl"><li>150g white cabbage, finely shredded</li><li>1 small carrot, grated</li><li>2 tbsp vegan mayo</li><li>1 tsp apple cider vinegar</li><li>0.5 tsp dijon mustard</li><li>salt + black pepper, to taste</li></ul>
+<h3 class="sub">for the russian dressing</h3>
+<ul class="rl"><li>3 tbsp vegan mayo</li><li>1 tbsp ketchup</li><li>1 tsp sriracha</li><li>1 tsp pickle juice</li><li>0.5 tsp dijon mustard</li><li>0.5 tsp smoked paprika</li><li>1 tbsp finely chopped dill pickles</li><li>black pepper, to taste</li></ul>
+<h3 class="sub">to serve</h3>
+<ul class="rl"><li>8 slices sourdough</li><li>vegan cheese</li><li>sweet pickle slices</li><li>vegan butter or oil, for frying</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>mix the pastrami spice rub together in a bowl or Tupperware. add the tofu slices one at a time, making sure each piece is thoroughly coated in the spice mix.</li><li>place the tofu on a lined baking tray and bake at 170c for 20 minutes, or air fry at 170c for 15 minutes, until crispy on the outside but still soft and juicy inside. the tofu will firm up a little more as it cools.</li><li>for the coleslaw, mix the shredded cabbage and carrot with the vegan mayo, apple cider vinegar + dijon mustard. season with salt + black pepper.</li><li>for the russian dressing, mix everything together until smooth and creamy.</li><li>assemble your sandwich with vegan cheese, pastrami tofu, coleslaw, russian dressing + plenty of sweet pickle slices. add the top slice of sourdough, then toast the sandwich in a pan with a little vegan butter or oil until golden and crisp.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>white cabbage, carrot, dill pickles, sweet pickle slices</span></div><div class="shop-row"><span class="shop-k">bakery</span><span>sourdough (8 slices)</span></div><div class="shop-row"><span class="shop-k">refrigerated</span><span>400g medium-firm tofu, vegan mayo, vegan cheese slices, vegan butter or oil</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>black pepper, ground coriander, mustard powder, brown sugar, paprika, garlic powder, onion powder, apple cider vinegar, dijon mustard, ketchup, sriracha, pickle juice, smoked paprika, salt</span></div></details>
+   <p class="src">From Jen Eats Plants (@jen.eats.plants) Instagram reel, posted Nov 9 2026: https://www.instagram.com/reel/Dfh3AxrqGsb/ . Transcribed verbatim from the reel caption; makes 4 sandwiches, fully vegan as written. The caption gives no prep or total time (only a 20-minute bake / 15-minute air fry).</p>
+   <a class="notion" href="https://app.notion.com/p/Vegan-Pastrami-Tofu-Sandwich-41e302d3e376812ab7a9cd8b9e31d53b" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r40b302d316d2">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Thug Kitchen Bean and Beer Chili</h1>
+   <div class="meta big">60 min · serves 6</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">spicy</span><span class="pill">comfort food</span></div>
+   <p>From the Thug Kitchen cookbook, via BakeSpace (saved verbatim, no swaps).</p>
+<p>Prep Time: 30 minutes</p>
+<p>Cook Time: 30 minutes</p>
+<p>Total Time: 60 minutes</p>
+<p>Servings: 6</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 medium onion</li><li>2 medium bell peppers</li><li>1 zucchini</li><li>2 carrots</li><li>4 cloves of garlic</li><li>2 teaspoons olive oil</li><li>4 tablespoons chili powder</li><li>1 1/2 teaspoons cumin</li><li>1 teaspoon oregano</li><li>1 teaspoon smoked paprika</li><li>1/2 teaspoon salt</li><li>1 cup of beer (a stout, or whatever you have)</li><li>3 tablespoons tomato paste</li><li>28 ounce can of diced tomatoes (check the label, avoid the salt if you can)</li><li>1 cup vegetable broth or water</li><li>1 1/2 cups cooked or 1 (15 ounce) can of each: pinto, kidney, and black beans</li><li>1 1/2 cups hominy (precooked or canned) or corn kernels (optional)</li><li>juice of 1/2 a lemon or 1 lime</li><li>2 teaspoons of brown sugar (optional)</li><li>cayenne pepper, to taste (optional)</li><li>Cheese, for serving</li><li>Sour cream, for serving</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Chop up the onion, bell peppers, zucchini, and carrots. Dice the garlic.</li><li>Heat oil in a large pot. Add the onions and cook until they start to look a little brown, about 5-8 minutes.</li><li>Add the bell peppers, zucchini, and carrots and cook for another 5 minutes.</li><li>Add the garlic, chili powder, cumin, oregano, paprika, and salt and cook for another minute.</li><li>Add the beer, tomato paste, diced tomatoes, and broth. Let that all simmer together for 5 minutes.</li><li>Now add the beans (and the hominy if you opted in for this).</li><li>Slap on a lid and let that simmer for about 30 minutes.</li><li>After the 30 minutes, stir it around and if you still want a thicker chili take off the lid and let it simmer for another 10-15 minutes.</li><li>When the chili looks legit by your standards, add the lemon juice then taste. Throw in some cayenne pepper if you like it hot. Serve warm and lay out some fresh toppings like red onion, jalapeños, and cilantro.</li></ol>
+<h3 class="sec">Tip from the source</h3>
+<p>If you have an Instant Pot you can throw all the ingredients in together and pressure cook for 25 minutes.</p>
+<h3 class="sec">Source</h3>
+<p>https://www.bakespace.com/recipes/detail/Thug-Kitchen-Bean-and-Beer-Chili/76938/</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>onion, bell peppers, zucchini, carrots, garlic, lemon or lime</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>olive oil, chili powder, cumin, oregano, smoked paprika, salt, cayenne (optional), beer (stout or any), tomato paste, 28oz can diced tomatoes, vegetable broth, pinto beans, kidney beans, black beans, hominy or corn (optional), brown sugar (optional)</span></div><div class="shop-row"><span class="shop-k">fresh toppings (optional)</span><span>red onion, jalapeños, cilantro</span></div></details>
+   <p class="src">Source: https://www.bakespace.com/recipes/detail/Thug-Kitchen-Bean-and-Beer-Chili/76938/ (from the Thug Kitchen cookbook, posted by kymc7987). Saved verbatim as Josh requested, no substitutions. Recipe is vegan as written.</p>
+   <a class="notion" href="https://app.notion.com/p/Thug-Kitchen-Bean-and-Beer-Chili-40b302d3e3768180adf9f480756c16d2" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r40a302d39e0f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Mille-Feuille Nabe (Japanese Hotpot)</h1>
+   <div class="meta big">35 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">japanese</span><span class="pill">soup</span><span class="pill">tofu</span><span class="pill">dinner</span></div>
+   <p>Source: Brown Girl Vegan (@browngirlvegan_), via Instagram reel https://www.instagram.com/reel/DfHvytAhEU8/ (&quot;Day 30 of 100 days of 100 vegan recipes&quot;). Full recipe transcribed verbatim from the creator&#x27;s blog post (January 7, 2025): https://browngirlveganeats.com/mille-feuille-nabe-japanese-hotpot/</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 head medium sized napa cabbage</li><li>300 g extra firm tofu</li><li>1/2 cup white shimeji mushrooms</li><li>1/2 cup brown shimeji mushrooms</li></ul>
+<h3 class="sec">Broth</h3>
+<ul class="rl"><li>4 cups water</li><li>5 slices ginger</li><li>2 tbsp mushroom seasoning</li><li>1 sheet kelp</li><li>2 tbsp sake</li><li>1.5 tbsp light soy sauce</li><li>1 tbsp vegan fish sauce optional</li><li>4 dried red chilies</li></ul>
+<h3 class="sec">Soy Dipping Sauce</h3>
+<ul class="rl"><li>3 tbsp light soy sauce</li><li>1 tsp shichi-mi togarashi Japanese chili flakes</li><li>1/2 tsp grated ginger</li></ul>
+<h3 class="sec">Sesame Dipping Sauce</h3>
+<ul class="rl"><li>2 tbsp sesame paste or unsweetened smooth peanut butter</li><li>2 tsp chili oil</li><li>1 tbsp sesame oil</li><li>1.5 tbsp light soy sauce</li><li>2 tbsp scallions</li><li>1 tsp toasted sesame seeds</li><li>remaining broth to mix to loosen the sauce</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Separate the napa cabbage leaves and wash them. Thinly slice extra firm tofu.</li><li>Begin layering the cabbage leaves, then add a layer of tofu on top. Continue layering cabbage and tofu, alternating, until you have used them up. You should end up with a &quot;stack&quot; of cabbage and tofu.</li><li>Hold them tightly and cut them into 3 or 4 stacks. Arrange them in a spiral or concentric circle pattern on a large and deep pot or pan.</li><li>Once your layers are arranged, place your mushrooms on top.</li><li>For the broth, combine the water, kombu (kelp), and seasonings in a pot. Heat over medium and bring to a simmer.</li><li>Then, strain the broth. Pour over the broth evenly around the layered cabbage and tofu. Add dried red chilies to cook in the broth.</li><li>Cover the pot and let it cook for about 10 minutes, or until the cabbage is tender.</li><li>As the pot is cooking, mix together the ingredients needed for the hotpot separately.</li><li>Once cooked, carefully remove the pot from the heat. You can serve directly from the pot or transfer the contents into individual bowls.</li><li>Serve with soy or/and sesame dipping sauces on the side. You can have this hotpot with a fresh bowl of steamed rice.</li></ol>
+<h3 class="sec">Creator notes</h3>
+<ul class="rl"><li>Optional: freeze and thaw the tofu first for a springier texture.</li><li>Mushrooms: she used brown and white shimeji; enoki, crab or shitake mushrooms also work.</li><li>Gluten free: use gluten free soy sauce, tamari or coconut aminos, and make sure the mushroom seasoning is gluten free.</li><li>Allium free: omit the spring onions in the sesame dipping sauce.</li><li>Feeds about 4, and works for meal prep with different dipping sauces. Freezes for 2 weeks to 1 month.</li></ul>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>1 head medium napa cabbage, 1/2 cup white shimeji mushrooms, 1/2 cup brown shimeji mushrooms, fresh ginger, scallions</span></div><div class="shop-row"><span class="shop-k">protein</span><span>300 g extra firm tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>mushroom seasoning, 1 sheet kelp (kombu), sake, light soy sauce, vegan fish sauce (optional), dried red chilies, shichimi togarashi, sesame paste or unsweetened smooth peanut butter, chili oil, sesame oil, toasted sesame seeds</span></div></details>
+   <p class="src">From Brown Girl Vegan (@browngirlvegan_) Instagram reel, posted Oct 30 2026: https://www.instagram.com/reel/DfHvytAhEU8/ . The reel caption has no quantities and sends people to the full recipe; transcribed verbatim from the creator&#x27;s blog: https://browngirlveganeats.com/mille-feuille-nabe-japanese-hotpot/ . The creator&#x27;s recipe card times contradict themselves (Prep 10 min / Cook 1 hr 10 min / Total 20 min); by the method it is about 15-20 min assembly plus simmering and a 10-minute covered cook, roughly 30-35 min total. Fully vegan as written.</p>
+   <a class="notion" href="https://app.notion.com/p/Mille-Feuille-Nabe-Japanese-Hotpot-40a302d3e37681cfaa2be3762d779e0f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r409302d3e0ca">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Oyster Agua Chiles</h1>
+   <div class="meta big">80 min · serves 4</div>
+   <div class="pills"><span class="pill">mexican</span><span class="pill">no cook</span><span class="pill">spicy</span><span class="pill">cold</span></div>
+   <p>Source: https://www.instagram.com/reel/CZptFJ6DxC1/</p>
+<p>💡 Makes 4 servings. The creator gives no times - allow about 20 minutes active plus chilling time for the pickles and aguachile. Transcribed verbatim from the reel caption.</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1-2 dozen raw oysters</li></ul>
+<p>Agua chiles</p>
+<ul class="rl"><li>6 tablespoons lime juice</li><li>1 cup cube cucumber</li><li>1/2 cup cilantro</li><li>2 tablespoon sweet onion</li><li>1 tablespoon jalapeño</li><li>1 tablespoon Serrano chili</li><li>1/4 teaspoon white pepper</li><li>1 teaspoon kosher salt or to taste</li></ul>
+<p>Garnish</p>
+<ul class="rl"><li>4 tablespoons Diced Cucumber</li><li>4 tablespoons Diced Red onioN</li><li>2 tablespoon sugar</li><li>2 tablespoon white vinegar</li><li>1 tablespoon water</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Start by combining the ingredients for the pickling brine and pickle your red onion and cucumber. When you&#x27;re done let it chill in the fridge</li><li>Put tother the ingredients for the aqua chiles in a blender and blend until smooth. Taste and adjust the seasoning with more kosher salt if necessary.</li><li>Strain the aqua chiles through a fine mesh strainer and place in the fridge to chill</li><li>When you&#x27;re ready to serve assemble your oysters. Top with the aqua chiles and garnish with the pickled cucumber and red onions</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">seafood</span><span>1-2 dozen raw oysters</span></div><div class="shop-row"><span class="shop-k">produce</span><span>limes, cucumber, cilantro, sweet onion, jalapeño, serrano chili, red onion</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white pepper, kosher salt, sugar, white vinegar</span></div></details>
+   <p class="src">From David Nguyen (@dvdnguyen) Instagram reel, posted Feb 6 2022: https://www.instagram.com/reel/CZptFJ6DxC1/ . Transcribed verbatim from the reel caption. Creator gives no times: about 20 minutes active plus chilling time for the pickles and aguachile. Contains raw shellfish as written.</p>
+   <a class="notion" href="https://app.notion.com/p/Oyster-Agua-Chiles-409302d3e376817ba730cffff072e0ca" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r404302d30469">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Kimchi Jjigae (Vegan)</h1>
+   <div class="meta big">50 min · serves 3</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">spicy</span><span class="pill">comfort food</span><span class="pill">tofu</span></div>
+   <p>Source: https://veggieanh.com/kimchi-jjigae/</p>
+<p>💡 Makes 3 servings. 20 minutes active (5 prep, 15 cook) plus 30 minutes steeping the stock. Vegan as written — the creator&#x27;s one caution: check that your kimchi and gochujang are vegan, as traditional kimchi has fish sauce in it.</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 tbsp cooking oil</li><li>1 tsp sesame oil</li><li>1 onion</li><li>3 cloves garlic</li><li>½ cup kimchi, chopped or cut with scissors</li><li>60 ml kimchi juice</li><li>4 cups kombu stock (combine the hot water and a piece of kombu or the dried shiitake mushrooms) *</li><li>1 tbsp gochujang (Korean hot sauce)</li><li>2 tsp gochugaru (Korean red pepper flakes)</li><li>1 tbsp soy sauce</li><li>1/4 head of cabbage</li><li>Mushrooms of choice (creator recommends shiitake or enoki mushrooms)</li><li>200 g tofu (medium firm or soft)</li><li>Green onions, thinly sliced for toppings</li><li>Rice to enjoy with</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Add hot water to dried shiitake mushrooms and let steep for at least 30 minutes. Preserve the stock water.</li><li>Cut and prep the onion, garlic, cabbage, spring onion, and tofu. Cut the roots off the enoki mushrooms and separate into bunches.</li><li>Heat the pot with the cooking oil and sesame oil. Sauté minced garlic and onion for 1-2 minutes.</li><li>Add kimchi, kimchi juice together with the gochujang and gochugaru and stir fry for 3-5 minutes.</li><li>Add the shiitake mushroom together with the stock. Bring to boil for a few minutes.</li><li>Add the cabbage and enoki mushroom. Lower the heat and let it simmer for 7-10 minutes until everything is softened.</li><li>Add the tofu cubes and finish iwith spring onions and sesame seeds on top.</li></ol>
+<h3 class="sec">Tips</h3>
+<ul class="rl"><li>Stock shortcut: you can use rice water (water from washing the rice) instead of the kombu/shiitake stock.</li><li>Swaps from the creator: zucchini, spinach, eggplant or other veggies instead of cabbage; cremini or oyster mushrooms if you can&#x27;t find shiitake or enoki; firm or soft tofu both work.</li><li>Even though heat kills the probiotic (good) bacteria presence in kimchi, other nutrients and benefits still remain. If you want the probiotics, have a separate kimchi as a side dish.</li><li>Best served with a steaming bowl of rice.</li></ul>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>onion, garlic, cabbage, shiitake or enoki mushrooms, green onions</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>cooking oil, sesame oil, kimchi + kimchi juice, kombu or dried shiitake for stock, gochujang, gochugaru, soy sauce, medium firm or soft tofu, rice for serving</span></div></details>
+   <p class="src">From Veggie Anh: https://veggieanh.com/kimchi-jjigae/ . Vegan as written. Creator note: check that your kimchi and gochujang are vegan - traditional kimchi has fish sauce in it. 20 minutes active (5 prep, 15 cook) plus 30 minutes steeping the stock.</p>
+   <a class="notion" href="https://app.notion.com/p/Kimchi-Jjigae-Vegan-404302d3e37681b380b3c4bc9faf0469" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e9302d31379">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Kung Pao Tofu Noodles</h1>
+   <div class="meta big">25 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">tofu</span><span class="pill">noodles</span><span class="pill">spicy</span><span class="pill">chinese</span></div>
+   <p>Crispy kung pao tofu tossed with udon noodles, roasted peanuts and dried red chillies in a sweet-spicy chilli crisp sauce. From @prrrunch on Instagram.</p>
+<p>Prep Time: 15 minutes</p>
+<p>Cook Time: 10 minutes</p>
+<p>Total Time: 25 minutes</p>
+<p>Servings: 2</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Tofu</h3>
+<ul class="rl"><li>200g medium firm tofu</li><li>1 tsp garlic powder</li><li>1 tsp chilli flakes</li><li>pinch of salt</li><li>corn starch</li><li>2 tbsp neutral oil for frying</li></ul>
+<h3 class="sub">Sauce</h3>
+<ul class="rl"><li>1 1/2 tbsp soy sauce</li><li>1 tbsp vegetarian oyster sauce</li><li>1 tbsp sugar</li><li>1 tbsp chilli crisp oil</li><li>1 tsp white vinegar</li><li>1 tsp MSG</li><li>3 tbsp water</li></ul>
+<h3 class="sub">Stir-fry</h3>
+<ul class="rl"><li>1 red onion</li><li>3 garlic cloves</li><li>1/2 tbsp ginger paste</li><li>2 spring onion whites</li><li>1/4 cup roasted peanuts</li><li>4-5 dried red chillies</li><li>2 spring onion greens</li><li>boiled udon noodles</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Cut the tofu into cubes and toss with garlic powder, chilli flakes and a pinch of salt, then coat in corn starch. (inferred)</li><li>Heat the neutral oil in a wok or large pan and fry the tofu until golden and crispy on all sides. Remove and set aside. (inferred)</li><li>Mix all sauce ingredients in a small bowl. (inferred)</li><li>In the same pan, stir-fry the red onion, garlic, ginger paste, spring onion whites and dried red chillies until fragrant. (inferred)</li><li>Add the peanuts and sauce, let it bubble and thicken slightly, then toss in the crispy tofu and boiled udon noodles until everything is coated. (inferred)</li><li>Finish with the spring onion greens and serve. (inferred)</li></ol>
+<h3 class="sec">Notes</h3>
+<p>The source reel caption lists ingredients and quantities only; the method above is inferred from a standard kung pao stir-fry.</p>
+<h3 class="sec">Source</h3>
+<p>https://www.instagram.com/reel/Dd1oVSnIKB3/</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>red onion, garlic, ginger, spring onions</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>medium firm tofu, garlic powder, chilli flakes, salt, corn starch, neutral oil, soy sauce, vegetarian oyster sauce, sugar, chilli crisp oil, white vinegar, MSG, roasted peanuts, dried red chillies, udon noodles</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/Dd1oVSnIKB3/ (@prrrunch). Ingredients verbatim from the reel caption; no method was given, so the steps are inferred.</p>
+   <a class="notion" href="https://app.notion.com/p/Kung-Pao-Tofu-Noodles-3e9302d3e37681f48b82ea028bfb1379" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e9302d3517f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Dill Pickle Soup (Polish Zuppa Ogórkowa)</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">dinner</span><span class="pill">soup</span><span class="pill">comfort food</span></div>
+   <p>Dill Pickle Soup is my all-time favorite soup recipe for busy weekdays. It requires merely 30 minutes of your time, uses pantry staple ingredients and provides you with a hearty and satisfying bite. It&#x27;s savory, creamy and kids love it too. Great for lunch or dinner.</p>
+<p>Prep Time: 10 minutes</p>
+<p>Cook Time: 20 minutes</p>
+<p>Total Time: 30 minutes</p>
+<p>Servings: 4</p>
+<p>Calories: 276 kcal</p>
+<p>Author: Iryna Bychkiv</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>2 tbsp unsalted butter</li><li>1 medium onion finely minced</li><li>Wq1 large carrot grated on large holes of box grater</li><li>1 c dill pickles cut in half lengthwise and then thinly sliced</li><li>5 c vegetable broth or chicken broth if you want</li><li>3 medium potato peeled and cubed</li><li>4 ½ tbsp sour cream</li><li>1 ½ tbsp flour</li><li>Q4-5 tbsp pickle juice</li><li>1 tsp salt</li><li>¼ tsp black pepper</li><li>4 tbsp fresh dill chopped</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>In a medium bowl whisk together sour cream, flour and 3 tablespoons of dill pickle juice.</li><li>Heat butter in large non-stick pan (avoid Teflon pans) over medium heat.</li><li>Add onion and carrot and cook until vegetables begin to soften, approximately 7 minutes. Stir in dill pickles and cook for 3 more minutes.</li><li>Meanwhile, add broth to a large stockpot and bring to a boil. Once boiling, add potatoes, reduce heat to medium low and cook for 10 minutes.</li><li>Stir in sautéed vegetables, salt, pepper, sour cream and flour mixture into the pot with potatoes and cook for another 5 minutes or until potatoes are tender when poked with a knife.</li><li>Remove from the heat, and serve immediately garnished with fresh dill.</li></ol>
+<h3 class="sec">Notes</h3>
+<p>Mixing the ingredients. When you whisk together sour cream, flour and pickle juice, you want the mixture to be quite liquidy, like a buttermilk, otherwise it will turn lumpy when added into a soup. For this, I recommend either adding an additional tablespoon of pickle juice or a few tablespoon of vegetable broth from the same pot with potatoes.</p>
+<p>Brine. You can always adjust the amount of pickle juice. If you want the soup to taste more briny, go ahead and add more pickle juice, 1 tablespoon at a time.</p>
+<p>Storing. This Pickle soup is best when consumed on the same day. However, if you have leftovers, it will last for 1 more day in the refrigerator.</p>
+<p>You can also freeze the soup. To ensure maximum freshness, I recommend storing the soup in the airtight freezer-friendly bags.</p>
+<p>Properly stored, the soup will last in a freezer for up to 6 months.</p>
+<p>Defrosting. To thaw, simply transfer the soup into a pot and simmer for 5 to 10 minutes.</p>
+<h3 class="sec">Source</h3>
+<p>https://www.lavenderandmacarons.com/dill-pickle-soup-polish-zuppa-ogorkowa/</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>onion, carrot, dill pickles, potatoes, fresh dill</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>vegetable broth or chicken broth, all-purpose flour, pickle juice, salt, black pepper</span></div><div class="shop-row"><span class="shop-k">fridge</span><span>unsalted butter, sour cream</span></div></details>
+   <p class="src">Source: https://www.lavenderandmacarons.com/dill-pickle-soup-polish-zuppa-ogorkowa/</p>
+   <a class="notion" href="https://app.notion.com/p/Dill-Pickle-Soup-Polish-Zuppa-Og-rkowa-3e9302d3e3768196a421fb4c3d66517f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e2302d3b129">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Poblano Lentil Soup</h1>
+   <div class="meta big">70 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">spicy</span><span class="pill">comfort food</span></div>
+   <h3 class="sec">Poblano Lentil Soup</h3>
+<p>A smoky green lentil soup from Cocina Rodriguez: tomatillos, poblano, jalapeño and cebollitas blended into a salsa-verde-style base, simmered with green lentils and served with warm corn tortillas. Adapted without the bacon - olive oil does the frying and smoked paprika brings the smoke.</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>14 oz green lentils, rinsed</li><li>2 tablespoons olive oil (replaces the rendered bacon fat)</li><li>4 cebollitas (Mexican spring onions; scallions work)</li><li>8 tomatillos, husked and washed</li><li>1 jalapeño, stem removed</li><li>1 poblano, stem and seeds removed</li><li>1/2 white onion</li><li>4 garlic cloves</li><li>1/4 cup fresh cilantro</li><li>1 teaspoon oregano</li><li>1 teaspoon smoked paprika (adds back the smoky note from the omitted bacon)</li><li>1 cup water</li><li>4 cups vegetable stock (the original calls for chicken stock; that works too)</li><li>2 teaspoons salt</li><li>Cilantro and onion, chopped, for serving</li><li>Queso fresco (or a vegan queso fresco), optional, for serving</li><li>Corn tortillas, warmed, for serving</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Heat the olive oil in a large pot over medium heat. Add the cebollitas and sauté until soft and caramelized, about 5 minutes. Remove from the pot.</li><li>Add the tomatillos, poblano, jalapeño, and onion. Sauté until everything softens and starts to get some color, about 10 minutes. Add the garlic and cook 1 minute.</li><li>Add everything from the pot to a blender, leaving as much of the oil in the pot as you can. We will use this to fry the sauce after blending. Add the oregano, smoked paprika, and cilantro to the blender and blend until smooth.</li><li>With the pot still at a medium heat, pour in the blended sauce and fry for 30 seconds. Rinse the blender out with 1 cup of water and pour it into the pot. Add in the lentils and vegetable stock and mix. Mix in the cebollitas and salt and bring to a simmer. Let simmer for 40 minutes until the lentils are nice and soft. Taste for salt.</li><li>To serve, ladle some lentil soup into a bowl. Add in a cebollita. Top with cilantro, onion, and queso fresco if using. Serve with warm corn tortillas. Hope you enjoy!</li></ol>
+<h3 class="sec">Source</h3>
+<ul class="rl"><li><a href="https://www.instagram.com/reel/DdCT7nEugo1/" target="_blank" rel="noopener">Instagram reel</a></li><li><a href="https://cocinarodriguez.com/poblano-lentil-soup/" target="_blank" rel="noopener">Full recipe from Cocina Rodriguez</a></li></ul>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cebollitas (or scallions), tomatillos, jalapeño, poblano, white onion, garlic, cilantro</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>green lentils, olive oil, vegetable stock, oregano, smoked paprika, salt, corn tortillas</span></div><div class="shop-row"><span class="shop-k">fridge</span><span>queso fresco or vegan queso fresco (optional)</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DdCT7nEugo1/ (@zrod94, posted September 2026). Full recipe: https://cocinarodriguez.com/poblano-lentil-soup/ Bacon omitted at Josh&#x27;s request: olive oil replaces the rendered bacon fat used to sauté and fry the sauce, and smoked paprika adds back the smoky note. Vegetable stock swapped in for the original chicken stock (chicken stock works if that&#x27;s what you have).</p>
+   <a class="notion" href="https://app.notion.com/p/Poblano-Lentil-Soup-3e2302d3e376813b9f8ad2443816b129" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e1302d31990">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Crispy Ginger Tofu Coconut Curry Brothy Rice</h1>
+   <div class="meta big">60 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">tofu</span><span class="pill">spicy</span><span class="pill">rice</span><span class="pill">comfort food</span></div>
+   <h3 class="sec">Crispy Ginger Tofu Coconut Curry Brothy Rice</h3>
+<p>This Crispy Ginger Tofu Coconut Curry Brothy Rice is a plant-based twist on the viral coconut curry brothy rice bowls all over social media. Crispy ginger tofu is served over fluffy rice with a silky coconut curry broth, quick cucumber salad, sesame seeds and chili oil for an easy, cozy and flavor-packed dinner!</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Coconut Curry Broth</h3>
+<ul class="rl"><li>1 tablespoon neutral oil (such as vegetable or canola)</li><li>1 small yellow onion, roughly chopped</li><li>1 (2-inch) knob of ginger, peeled and roughly chopped</li><li>6 cloves garlic, smashed</li><li>3 tablespoons red curry paste</li><li>4 cups vegetable broth</li><li>1 (13.5 oz) can coconut milk</li><li>3 tablespoons low-sodium soy sauce</li><li>1 tablespoon dark soy sauce</li><li>1/4 teaspoon MSG (optional)</li><li>Salt and pepper, to taste</li></ul>
+<h3 class="sub">Crispy Ginger Tofu</h3>
+<ul class="rl"><li>1 tablespoon neutral oil (such as vegetable or canola)</li><li>1 (16 oz) block extra-firm tofu, pressed and grated on the large side of a box grater</li><li>3 tablespoons low-sodium soy sauce</li><li>1 tablespoon dark soy sauce</li><li>1 cup diced yellow onion</li><li>6 cloves fresh minced garlic</li><li>1 tablespoon fresh minced ginger</li><li>Salt and pepper, to taste</li></ul>
+<h3 class="sub">Cucumber Salad</h3>
+<ul class="rl"><li>1 large English cucumber, peeled and thinly sliced</li><li>1 tablespoon roasted sesame oil</li><li>1 tablespoon seasoned rice vinegar</li><li>1 1/2 teaspoons low-sodium soy sauce</li><li>1 teaspoon agave or sweetener of choice</li><li>1/4 teaspoon salt, plus more to taste</li></ul>
+<h3 class="sub">For Serving</h3>
+<ul class="rl"><li>Cooked white or brown rice</li><li>Toasted sesame seeds</li><li>Chili oil</li><li>Fresh lime wedges</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>To start, prep the broth.</li><li>Heat the oil in a pot over medium heat.</li><li>Once the oil is hot, add the onion, ginger and smashed garlic. Cook, stirring often, until tender and fragrant, 3 to 5 minutes.</li><li>Stir in the curry paste and continue to cook, stirring continuously, until the paste darkens slightly, 1 to 2 minutes.</li><li>Pour in the vegetable broth, coconut milk and soy sauces, and bring to a simmer. Once at a simmer, reduce the heat to medium low, partially cover, and continue to simmer for 25 to 30 minutes.</li><li>Strain the broth through a fine mesh sieve (make sure you don&#x27;t discard the broth!). Discard the veggies and return the strained broth to the pot over medium heat.</li><li>Add the MSG, stirring to combine. Taste and adjust seasonings, adding salt and pepper, if necessary.</li><li>While the broth is simmering, prepare the tofu and optional cucumber salad.</li><li>For the tofu, heat the oil in a large wok or saute pan over medium-high heat. Once the oil is hot, add the tofu and season with the low-sodium soy sauce and dark soy sauce. Cook, stirring occasionally, until browned and slightly crisp around the edges, 12 to 15 minutes.</li><li>Add the onion, garlic and ginger and continue to cook, stirring often, until fragrant, 3 to 5 minutes. Taste and adjust seasonings, if necessary.</li><li>If making the cucumber salad, quickly toss all the ingredients together until the cucumbers are thoroughly coated. Taste and adjust seasonings, if necessary.</li><li>To serve, add rice to a bowl, top with the crispy ginger tofu, and ladle in some broth. Garnish with cucumber salad and preferred toppings and enjoy!</li></ol>
+<h3 class="sec">Source</h3>
+<ul class="rl"><li><a href="https://www.instagram.com/reel/DdbyLHiydOz/" target="_blank" rel="noopener">Instagram reel</a></li><li><a href="https://www.eatfigsnotpigs.com/crispy-ginger-tofu-coconut-curry-brothy-rice/" target="_blank" rel="noopener">Full recipe from Eat Figs, Not Pigs</a></li></ul>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>yellow onion, ginger, garlic, English cucumber, lime wedges</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>neutral oil, red curry paste, vegetable broth, coconut milk, low-sodium soy sauce, dark soy sauce, MSG (optional), salt, pepper, roasted sesame oil, seasoned rice vinegar, agave or sweetener, white or brown rice, toasted sesame seeds, chili oil</span></div><div class="shop-row"><span class="shop-k">fridge</span><span>extra-firm tofu</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DdbyLHiydOz/ (@eat_figs_not_pigs, posted September 18, 2026). Full recipe: https://www.eatfigsnotpigs.com/crispy-ginger-tofu-coconut-curry-brothy-rice/ Recipe copied from the creator&#x27;s published recipe linked by the reel.</p>
+   <a class="notion" href="https://app.notion.com/p/Crispy-Ginger-Tofu-Coconut-Curry-Brothy-Rice-3e1302d3e37681a5b132fc35ceaa1990" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e0302d31b3f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>San Francisco Style Garlic Noodles</h1>
+   <div class="meta big">20 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">noodles</span><span class="pill">quick</span><span class="pill">easy</span></div>
+   <p>Source: https://www.instagram.com/reel/Ddb1P9OxC3U/</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>250g (1/2 pound) dry spaghetti</li><li>2 tablespoons vegan butter (original: butter)</li><li>12 cloves garlic, minced</li><li>1 tablespoon vegetarian (mushroom) oyster sauce (original: oyster sauce)</li><li>2 teaspoons soy sauce</li><li>2 teaspoons vegan fish sauce (original: fish sauce)</li><li>30g grated vegan Parmesan (original: Parmesan or Pecorino)</li><li>Green onion, sliced</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Boil water in a pot. Cook spaghetti until just shy of al dente.</li><li>Melt butter in a pan and sauté the garlic for a couple minutes until fragrant. Off the heat, stir in the oyster sauce, soy sauce, and fish sauce.</li><li>Transfer pasta to the garlic sauce with a bit of pasta water (save the rest of the pasta water).</li><li>Raise heat to high, add the cheese, and toss until creamy and emulsified. Add pasta water as needed.</li><li>Top with sliced green onion and serve. (inferred - caption lists green onion but no garnish step)</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, green onion</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>dry spaghetti, vegetarian (mushroom) oyster sauce, soy sauce, vegan fish sauce, vegan parmesan</span></div><div class="shop-row"><span class="shop-k">fridge</span><span>vegan butter</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/Ddb1P9OxC3U/ (@bisongainz, posted September 18, 2026). Added verbatim from the reel caption (&quot;New York Times Top Recipe | 20-minute San Francisco Style Garlic Noodles&quot;). Swapped to vegan versions (vegan butter, mushroom oyster sauce, vegan fish sauce, vegan Parmesan); original uses butter, oyster sauce, fish sauce, Parmesan or Pecorino. Caption lists green onion but no garnish step; step 5 is inferred.</p>
+   <a class="notion" href="https://app.notion.com/p/San-Francisco-Style-Garlic-Noodles-3e0302d3e37681f69c4bf62cf62a1b3f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3e0302d36298">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Vegan Mapo Tofu</h1>
+   <div class="meta big">vegan</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">tofu</span><span class="pill">chinese</span><span class="pill">spicy</span><span class="pill">dinner</span></div>
+   <p>Source: https://www.instagram.com/reel/DdRJBjLPlgM/</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>100g mushrooms</li><li>8 garlic cloves</li><li>1/2 inch ginger</li><li>2 tbsp green onions</li><li>1 1/2 tbsp gochujang</li><li>2 tsp soy sauce</li><li>1 tsp vinegar</li><li>1/2 tbsp sichuan peppercorns</li><li>1/2 tsp msg</li><li>200g tofu (boiled for 1 min)</li><li>cornflour slurry</li></ul>
+<h3 class="sec">Instructions</h3>
+<p>Method can be pulled from the reel.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>mushrooms, garlic, ginger, green onions</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>gochujang, soy sauce, vinegar, sichuan peppercorns, msg, tofu, cornflour slurry</span></div></details>
+   <p class="src">From @nikunjgram on Instagram. Source: https://www.instagram.com/reel/DdRJBjLPlgM/ The creator&#x27;s DM supplied the ingredient list but no written method; pull the method from the reel.</p>
+   <a class="notion" href="https://app.notion.com/p/Vegan-Mapo-Tofu-3e0302d3e37681faa450dffa87456298" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3d8302d3ba43">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Korean Crispy Tempeh + Chickpea Wraps</h1>
+   <div class="meta big">40 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">korean</span><span class="pill">wrap</span><span class="pill">high protein</span><span class="pill">dinner</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/DcSwDzQMbm8/" target="_blank" rel="noopener">https://www.instagram.com/reel/DcSwDzQMbm8/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Tempeh</h3>
+<ul class="rl"><li>[ ] 200g tempeh, torn into small pieces</li><li>[ ] 2 tbsp cornflour</li></ul>
+<h3 class="sub">Wet coating</h3>
+<ul class="rl"><li>[ ] 3 tbsp plain flour</li><li>[ ] 3-4 tbsp water</li><li>[ ] 1/2 tsp garlic powder</li><li>[ ] Pinch of salt</li></ul>
+<h3 class="sub">Crispy coating</h3>
+<ul class="rl"><li>[ ] 1/2 cup panko breadcrumbs</li><li>[ ] 2 tbsp white sesame seeds</li><li>[ ] 1 tsp garlic powder</li><li>[ ] 1 tsp onion powder</li><li>[ ] Pinch of salt</li></ul>
+<h3 class="sub">Korean glaze</h3>
+<ul class="rl"><li>[ ] 2 tbsp gochujang</li><li>[ ] 1 tbsp soy sauce</li><li>[ ] 1 tbsp maple syrup</li><li>[ ] 1 tbsp rice vinegar</li><li>[ ] 1 tbsp water</li><li>[ ] 1 tsp sesame oil</li><li>[ ] 1 garlic clove, grated</li><li>[ ] 1 tsp grated ginger</li></ul>
+<h3 class="sub">Creamy slaw</h3>
+<ul class="rl"><li>[ ] Shredded cabbage</li><li>[ ] 1/2 cucumber, thinly sliced</li><li>[ ] 1 small carrot, grated</li><li>[ ] Small handful coriander, chopped</li><li>[ ] 4 tbsp vegan mayo</li><li>[ ] 1 tbsp rice vinegar</li><li>[ ] 1 tsp sesame oil</li><li>[ ] 1 tsp maple syrup</li><li>[ ] 1 tsp soy sauce</li><li>[ ] Squeeze of lime</li><li>[ ] Sprinkle of crispy onions</li><li>[ ] Pinch of salt</li></ul>
+<h3 class="sub">Crispy chickpeas</h3>
+<ul class="rl"><li>[ ] 1 x 400g tin chickpeas, drained and dried well</li><li>[ ] 1 tbsp neutral oil</li><li>[ ] Pinch of salt</li><li>[ ] 1 tsp garlic powder</li></ul>
+<h3 class="sub">To serve</h3>
+<ul class="rl"><li>[ ] 2 large tortilla wraps</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Tear the tempeh into small pieces, lightly coat in cornflour then dip each piece into the wet coating then press firmly into the panko and sesame mixture until well coated. Spray with oil and air fry at 200C for 15-20 minutes, turning halfway, until golden and crispy.</li><li>Meanwhile, add the glaze ingredients to a small pan and simmer until slightly thickened. Toss the crispy tempeh through the glaze until coated.</li><li>For the chickpeas, toss with the oil and air fry at 200C for 15-20 minutes, shaking occasionally, until crisp. Toss with the seasonings while still hot.</li><li>(inferred, not stated in the caption) For the slaw, combine the cabbage, cucumber, carrot and coriander with the vegan mayo, rice vinegar, sesame oil, maple syrup, soy sauce, a squeeze of lime and a pinch of salt; toss to coat.</li><li>(inferred, not stated in the caption) To assemble, fill each tortilla wrap with slaw, glazed tempeh and crispy chickpeas, sprinkle with crispy onions, wrap tightly and serve.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, ginger, cabbage, cucumber, carrot, coriander, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>tempeh, tinned chickpeas</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>cornflour, plain flour, panko breadcrumbs, white sesame seeds, gochujang, soy sauce, maple syrup, rice vinegar, sesame oil, vegan mayo, crispy onions, large tortilla wraps, neutral oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>garlic powder, onion powder, salt</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DcSwDzQMbm8/ (@jen.eats.plants). Ingredients and the tempeh/glaze/chickpea method added verbatim from the reel caption. The caption gives no method for the slaw or wrap assembly; those steps are inferred and labeled.</p>
+   <a class="notion" href="https://app.notion.com/p/Korean-Crispy-Tempeh-Chickpea-Wraps-3d8302d3e3768155982cdb7fd54eba43" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3ce302d337c7">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Easy Miso Ramen</h1>
+   <div class="meta big">30 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">tofu</span><span class="pill">noodles</span><span class="pill">japanese</span><span class="pill">easy</span></div>
+   <p>Source: https://www.instagram.com/reel/DZITFCwslR5/</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Ramen paste</h3>
+<ul class="rl"><li>[ ] 1 tbsp minced garlic</li><li>[ ] 1 tbsp minced ginger</li><li>[ ] 2 tsp chilli crisp</li><li>[ ] 1 ½ tbsp white miso paste</li><li>[ ] 1 tbsp sesame oil</li><li>[ ] 150ml coconut milk</li><li>[ ] 1 ½ tbsp soy sauce</li><li>[ ] 1 tbsp rice vinegar</li><li>[ ] Pinch msg</li><li>[ ] 1 tsp caster / brown sugar</li><li>[ ] 1 lime, juiced</li><li>[ ] 700ml vegetable broth</li><li>[ ] Squeeze of lime juice</li></ul>
+<h3 class="sub">Toppings</h3>
+<ul class="rl"><li>[ ] 250g block extra firm tofu</li><li>[ ] 1 tsp msg</li><li>[ ] 1 tbsp soy sauce</li><li>[ ] Salt, pepper + neutral oil (for frying)</li><li>[ ] 150g flat rice noodles, cooked</li><li>[ ] 100g tenderstem broccoli, griddled</li><li>[ ] 1 tbsp sesame oil</li></ul>
+<h3 class="sub">Garnish</h3>
+<ul class="rl"><li>[ ] Crispy chilli oil (chilli crisp), sliced spring onion greens, lime wedge, toasted sesame seeds</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>To make the base of the broth, in a bowl add the minced garlic, ginger, chilli crisp, white miso paste, sesame oil, coconut milk, soy sauce, rice vinegar, msg + the juice of a lime. Whisk to combine until a smooth + creamy paste is formed.</li><li>For the tofu, pat dry + slice into 1cm thick slices. Season with soy sauce, msg, black pepper + drizzle with oil. Chargrill until nicely cooked (3-5 mins on each side).</li><li>Cook the noodles according to packet instructions + prep the broccoli (blanch for 1 min, then flash in the oven or cook quickly on grill). Toss with salt, pepper + 1 tbsp sesame oil.</li><li>Get your vegetable broth boiling. To assemble, get ½ the ramen paste in your serving bowl. Add the vegetable broth + the cooked noodles. Slice the tofu into strips + top with the broccoli. Garnish with chilli crisp, spring onion, toasted sesame seeds + a lime wedge.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, ginger, tenderstem broccoli, spring onion greens, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>extra firm tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white miso paste, sesame oil, coconut milk, soy sauce, rice vinegar, caster / brown sugar, vegetable broth, flat rice noodles, chilli crisp / crispy chilli oil, toasted sesame seeds, neutral oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>msg, salt, pepper</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DZITFCwslR5/ (@alfiecooks, posted June 3, 2026). Added verbatim from the pinned comment on the reel.</p>
+   <a class="notion" href="https://app.notion.com/p/Easy-Miso-Ramen-3ce302d3e37681488cbee4a109e237c7" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3ce302d328ff">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Sweet &amp; Sour Tofu</h1>
+   <div class="meta big">40 min · serves 3</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">tofu</span><span class="pill">high protein</span></div>
+   <p>Source: https://www.instagram.com/reel/DZ9o2cDoIsV/</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Tofu</h3>
+<ul class="rl"><li>[ ] 500g tofu, torn into 1cm pieces</li><li>[ ] 2 tbsp cornstarch</li><li>[ ] 2 tbsp olive oil</li><li>[ ] Salt &amp; pepper</li></ul>
+<h3 class="sub">Sweet &amp; sour sauce</h3>
+<ul class="rl"><li>[ ] 3 garlic cloves, minced</li><li>[ ] 1 small piece of ginger, minced</li><li>[ ] 2 tbsp dark soy sauce</li><li>[ ] 2 tbsp light soy sauce</li><li>[ ] 2 tbsp maple syrup</li><li>[ ] 5 tbsp low sugar ketchup</li><li>[ ] 2 tbsp rice vinegar</li><li>[ ] 2–3 tbsp water</li><li>[ ] 1 tbsp cornstarch mixed with 1 tbsp water</li><li>[ ] 2 tbsp black &amp; white sesame seeds</li></ul>
+<h3 class="sub">Sesame salad</h3>
+<ul class="rl"><li>[ ] 1 carrot, julienned or cut into strips</li><li>[ ] ½ cabbage, julienned or cut into strips</li><li>[ ] 1 cucumber, cut into half moons</li><li>[ ] 2 green onions, green parts only</li><li>[ ] 3 tbsp rice vinegar</li><li>[ ] Pinch of salt</li><li>[ ] 2 tbsp sesame oil</li><li>[ ] 1 tbsp gochugaru</li></ul>
+<h3 class="sub">To serve</h3>
+<ul class="rl"><li>[ ] Rice</li><li>[ ] Sesame seeds</li><li>[ ] Chili oil</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Toss the tofu with the cornstarch, oil, salt and pepper. Spread on a lined baking tray and bake at 220°C for 25 minutes — or 15 minutes at 200°C in the air fryer.</li><li>Mix all the ingredients for the salad and set aside.</li><li>Fry the garlic and ginger in a little oil in a pan over medium heat. Add the rest of the sauce and let it bubble. Add the tofu and sesame seeds and toss to combine.</li><li>Serve over rice, top with sesame seeds and chili oil.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, ginger, carrot, cabbage, cucumber, green onions</span></div><div class="shop-row"><span class="shop-k">protein</span><span>tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>cornstarch, olive oil, dark soy sauce, light soy sauce, maple syrup, low sugar ketchup, rice vinegar, black &amp; white sesame seeds, sesame oil, rice, chili oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, pepper, gochugaru</span></div></details>
+   <p class="src">Source: https://www.instagram.com/reel/DZ9o2cDoIsV/ (@jorisdekock, posted June 24, 2026). Added verbatim from the reel caption.</p>
+   <a class="notion" href="https://app.notion.com/p/Sweet-Sour-Tofu-3ce302d3e3768199b1c1c30c554028ff" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3c5302d354cd">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Classic Mignonette</h1>
+   <div class="meta big">50 min · serves 8</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">easy</span><span class="pill">sides</span><span class="pill">staples</span></div>
+   <p>Source: Classic Mignonette Recipe by Sasha Marx, Serious Eats - https://www.seriouseats.com/classic-mignonette - shallots · white wine vinegar · toasted cracked black peppercorns. Makes 1 cup, 8 servings.</p>
+<p>Why it works, from Serious Eats:</p>
+<ul class="rl"><li>Precise knife cuts prevent the shallots from producing sulfurous aromas that can overwhelm the flavor of a mignonette. This method allows their natural sweetness to shine through.</li><li>Toasted and cracked peppercorns lend floral piquancy to the sauce without taking over. Other recipes that call for ground pepper tend to taste and look muddy.</li></ul>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>2 large shallots</li><li>1/2 cup (120ml) white wine vinegar (see note)</li><li>4 teaspoons (12g) whole black peppercorns</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Using a small, sharp knife, trim shallot ends, leaving root end attached. Cut shallots in half, peel and discard skins. Using your hands, remove the core from each shallot half, leaving layered petals of shallot. Set cores aside for another use.</li><li>Cut shallot petals into pieces that can lie flat on the cutting board, and position them vertically on the board, with root ends farthest from you. Starting with the tip of your knife just below the root end, slice shallot petals into thin strips from pole to pole, leaving them barely attached at root end.</li><li>Rotate shallot petals 90 degrees and cut across the thin strips to make very finely diced pieces. Using bench scraper, transfer minced shallots to small bowl; discard root end scraps. Pour vinegar over shallots, and set bowl aside.</li><li>In a small skillet over medium heat, toast peppercorns until fragrant and warm to the touch, shaking skillet occasionally to ensure that they toast evenly and don&#x27;t burn, 1 to 2 minutes. Transfer peppercorns to small bowl and let them cool for 1 minute.</li><li>Crack peppercorns into rough halves and quarters. You can use a mortar and pestle; or a large mallet, meat pounder, or the bottom of a skillet or saucepan to crush them (doing this in a rimmed baking sheet, or wrapping the peppercorns in a clean kitchen towel, will help contain them).</li><li>Add cracked peppercorns to bowl with shallots and vinegar, and stir to combine. Cover bowl with plastic wrap, and let sit at room temperature for at least 30 minutes and up to 1 hour to allow flavors to marry. If you are not planning to serve immediately, transfer mignonette to the refrigerator, where it will keep for up to 3 days. Serve with oysters on the half-shell.</li></ol>
+<h3 class="sec">Note</h3>
+<p>Special equipment: paring knife; mortar and pestle.</p>
+<p>On the vinegar, from Serious Eats: We prefer to use a mild white wine vinegar like chardonnay or champagne vinegar for this recipe. Avoid using an assertive vinegar like sherry or balsamic.</p>
+<p>Make-ahead and storage: mignonette can be refrigerated for up to 3 days.</p>
+<p>Times as printed by Serious Eats: 10 minutes prep, 5 minutes cook, 15 minutes active, 35 minutes cooling and resting, 50 minutes total. The 50 minutes on the card is that end-to-end total.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>shallots (2 large)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white wine vinegar (1/2 cup / 120ml, mild - chardonnay or champagne), whole black peppercorns (4 teaspoons / 12g)</span></div></details>
+   <p class="src">From Serious Eats - Classic Mignonette Recipe by Sasha Marx: https://www.seriouseats.com/classic-mignonette. Transcribed verbatim, no substitutions. Card time of 50 minutes is the source total: 15 minutes active plus 35 minutes cooling and resting.</p>
+   <a class="notion" href="https://app.notion.com/p/Classic-Mignonette-3c5302d3e37681ea92cac1b8ebf954cd" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3c5302d313e0">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Spinach Salad with Blackened Chickpeas</h1>
+   <div class="meta big">125 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">salad</span><span class="pill">lunch</span><span class="pill">dinner</span><span class="pill">high protein</span></div>
+   <p>Source: Vegetable Kingdom by Bryant Terry (Ten Speed Press, 2020), p. 156 - roasted yellow bell peppers · creamy herb dressing · lemon zest · dill fronds. Makes 4 servings.</p>
+<p>From the author: While I typically call for from-scratch chickpeas, I&#x27;m fine with using canned ones in this recipe. Once they are roasted and tossed in blackened seasoning, they make a great snack or addition to leafy salads such as this one.</p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sec">creamy herb dressing</h3>
+<ul class="rl"><li>¾ cup silken tofu</li><li>2 tablespoons minced shallots</li><li>1 tablespoon minced fresh dill</li><li>1 tablespoon fresh parsley</li><li>¼ teaspoon Dijon mustard</li><li>Kosher salt</li><li>Freshly ground white pepper</li></ul>
+<h3 class="sec">spinach salad</h3>
+<ul class="rl"><li>1 (15.5-ounce) can chickpeas</li><li>2 large yellow bell peppers</li><li>1 tablespoon plus 1 teaspoon safflower oil</li><li>½ teaspoon kosher salt, plus more as needed</li><li>2 teaspoons Blackened Seasoning (see the Blackened Seasoning section at the bottom of this page)</li><li>¾ pound spinach, torn into bite-size pieces</li><li>½ lemon</li><li>Freshly ground white pepper</li><li>1 tablespoon finely grated lemon zest</li><li>Dill fronds, for garnish</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Make the dressing: In a blender, combine the tofu, shallots, dill, parsley, and mustard. Puree until creamy, then season with salt and pepper to taste. Set aside.</li><li>Make the salad: Drain the chickpeas in a colander, thoroughly rinse them in cold water, and set them aside to dry for 1 hour.</li><li>While the chickpeas are drying, roast the bell peppers. Seed and thinly slice them, then set aside.</li><li>Once the chickpeas have thoroughly dried, preheat the oven to 350°F. Line a rimmed baking sheet with parchment paper.</li><li>Transfer the dried chickpeas to a large bowl, add 1 tablespoon of the oil and ½ teaspoon of salt, and toss well to combine with clean hands. Spread the chickpeas in one even layer on the baking sheet. Bake, shaking the pan every 15 minutes to ensure even cooking, until golden brown and starting to turn crispy, about 45 minutes.</li><li>Immediately transfer the chickpeas to the bowl just used, drizzle the remaining 1 teaspoon oil over them, and sprinkle with the blackened seasoning. Toss well to combine, transfer back to the baking sheet, and set aside to cool for 15 minutes.</li><li>Place the spinach and bell peppers in a salad bowl. Lightly squeeze with the lemon juice, lightly sprinkle with salt, and toss to combine with clean hands. Stir the dressing a few times and lightly dress the vegetables. Add the chickpeas, season with pepper, and lightly drizzle with the dressing. Garnish with lemon zest and dill fronds.</li></ol>
+<h3 class="sec">Note</h3>
+<p>Transcribed verbatim from the printed page, no substitutions. The recipe calls for two things the book prints elsewhere: Blackened Seasoning and a method for roasting the bell peppers. Neither is printed with this recipe, so neither is reproduced above - the book&#x27;s blackened seasoning is in the Blackened Seasoning section at the bottom of this page.</p>
+<p>The book prints no time. The 125 minutes on the card is end to end: about 20 minutes of active work, 1 hour for the chickpeas to air-dry, and about 45 minutes in the oven.</p>
+<p>Recipe soundtrack from the book: &quot;New Jack Bounce (Interlude)&quot; by Christian Scott aTunde Adjuah from Diaspora.</p>
+<h3 class="sec">Blackened Seasoning</h3>
+<p>Not part of the printed recipe - the book prints this blend on its own, and it is copied here so the ingredient list above is usable. Transcribed verbatim from Vegetable Kingdom by Bryant Terry. Makes about ½ cup.</p>
+<ul class="rl"><li>2 tablespoons paprika</li><li>1 tablespoon cumin seeds, toasted</li><li>2 teaspoons coriander seeds, toasted</li><li>2 teaspoons whole black peppercorns</li><li>1½ teaspoons coarse sea salt</li><li>1½ teaspoons garlic powder</li><li>1 teaspoon whole white peppercorns</li><li>1 teaspoon onion powder</li><li>1 teaspoon dried thyme</li><li>½ teaspoon cayenne pepper, or to taste</li></ul>
+<p>Combine all the ingredients in a mortar or spice grinder and grind into a fine powder. Transfer to a jar and seal tightly. Store in an airtight container at room temperature for up to 2 weeks.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>spinach (3/4 pound), yellow bell peppers (2 large), shallots (2 tbsp minced), fresh dill (1 tbsp minced, plus fronds for garnish), fresh parsley (1 tbsp), lemons (1/2 lemon, plus 1 tbsp finely grated zest)</span></div><div class="shop-row"><span class="shop-k">protein</span><span>silken tofu (3/4 cup)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>canned chickpeas (1 x 15.5 oz), safflower oil (1 tbsp plus 1 tsp), Dijon mustard (1/4 tsp), kosher salt, freshly ground white pepper, Blackened Seasoning (2 tsp - Bryant Terry&#x27;s homemade blend, recipe at the bottom of this page)</span></div></details>
+   <p class="src">From Vegetable Kingdom by Bryant Terry (Ten Speed Press, 2020), p. 156. Transcribed verbatim from the printed page - no substitutions. The recipe calls for two things the book prints elsewhere: Blackened Seasoning and a method for roasting the bell peppers; neither is printed with this recipe. The book&#x27;s blackened seasoning is in the Blackened Seasoning section at the bottom of the page. The book prints no time; the 125 minutes is end to end - about 20 minutes active, 1 hour for the chickpeas to air-dry, about 45 minutes in the oven. Recipe soundtrack from the book: &quot;New Jack Bounce (Interlude)&quot; by Christian Scott aTunde Adjuah from Diaspora.</p>
+   <a class="notion" href="https://app.notion.com/p/Spinach-Salad-with-Blackened-Chickpeas-3c5302d3e37681e892d9d09e07d513e0" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3c5302d3f8dc">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Malaysian Hokkien Mee</h1>
+   <div class="meta big">30 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">noodles</span><span class="pill">tofu</span><span class="pill">dinner</span><span class="pill">comfort food</span></div>
+   <p>Source: https://www.instagram.com/reel/DZSq2sIALSO/</p>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>Yellow noodles/Pre-cooked Ramen noodles 400g</li><li>tender/ semi firm tofu 400g</li><li>garlic 2 cloves</li><li>Cabbage 200g</li><li>Onion, one</li><li>Soy Sauce 2 tbsp</li><li>Vegan Oyster Sauce 1 tbsp</li><li>Dark Soy Sauce 4 tbsp</li><li>smoked tofu 100g</li><li>Cooking oil for the wok (used in the method, not listed in the caption)</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Break the cabbage into small pieces, dice the smoked tofu (about 1cm wide). Slice the onion, chop the garlic. If you use pre-cooked Ramen noodles, soak them first in hot water for 3 minutes until they start to loosen up, then loosen them up with chopsticks and drain the water. Slice the tofu.</li><li>In a bowl, mix all the sauces. Heat up the wok over high heat, and when it&#x27;s hot enough add oil, add the diced smoked tofu, pan fry until most sides are golden and crispy. Take it out. Add the sliced tofu, pan-fry until both sides are golden and crispy, push it aside, add garlic and onion, stir for 30s.</li><li>Add cabbage, stir for a minute until the cabbage turns greener and soft, add noodles and the sauces. Keep mixing with chopsticks for 2-3 mins until the sauce is all absorbed by the noodles, serve with crispy smoked tofu on top.</li></ol>
+<h3 class="sec">Note</h3>
+<p>Hokkien Mee is a popular stir-fried noodle dish in Malaysia, a staple of Kuala Lumpur street food culture. Known for its thick yellow noodles, rich dark soy sauce, and smoky wok hei flavor. Typically cooked with pork, squid, shrimp, and topped with crispy pork lard - for the vegan version the creator uses tofu as the main ingredient and crispy smoked tofu to replace the crispy pork lard. Since yellow noodles are hard to find in most countries, pre-cooked ramen noodles work as the alternative.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cabbage (200g), onion (1), garlic (2 cloves)</span></div><div class="shop-row"><span class="shop-k">protein</span><span>tender/semi-firm tofu (400g), smoked tofu (100g)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>yellow noodles or pre-cooked ramen noodles (400g), soy sauce, vegan oyster sauce, dark soy sauce, cooking oil</span></div></details>
+   <p class="src">From @littlericenoodle (Yang &amp; Kathi). Reel: https://www.instagram.com/reel/DZSq2sIALSO/ Transcribed verbatim from the caption; vegan as written (the creator&#x27;s vegan take on Hokkien Mee - tofu in place of pork/squid/shrimp and crispy smoked tofu in place of pork lard). Cooking oil is used in the method but isn&#x27;t in the caption&#x27;s ingredient list - added to the shopping line. Prep time and servings aren&#x27;t stated in the caption; 30 min / 4 servings are estimates from the 400g noodles + 400g tofu quantities.</p>
+   <a class="notion" href="https://app.notion.com/p/Malaysian-Hokkien-Mee-3c5302d3e376816c8e2feccb13a5f8dc" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3c2302d3f3d0">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Tofu Cajun Fajita Burrito</h1>
+   <div class="meta big">50 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">tofu</span><span class="pill">wrap</span><span class="pill">dinner</span><span class="pill">spicy</span><span class="pill">high protein</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/Da3IbwZxS9L/" target="_blank" rel="noopener">https://www.instagram.com/reel/Da3IbwZxS9L/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Tofu Filling</h3>
+<ul class="rl"><li>1 block extra-firm tofu, diced</li><li>2 bell peppers of choice, sliced</li><li>½ red onion, sliced</li><li>1–2 jalapeños, sliced</li><li>1 tbsp olive oil</li><li>1 tbsp Cajun seasoning</li><li>½ tbsp onion powder</li><li>¼ tsp salt (or more to taste)</li><li>Juice of ½ lime</li><li>A handful of shredded vegan mozzarella (Violife)</li><li>A handful of shredded vegan cheddar (Violife)</li></ul>
+<h3 class="sub">Cajun Lime Mayo</h3>
+<ul class="rl"><li>½ cup vegan mayo</li><li>Juice of ½ lime</li><li>1 tsp onion powder</li><li>1 tsp Cajun seasoning</li><li>½ tsp paprika</li><li>½ tsp garlic powder</li><li>¼ tsp cumin</li><li>3 tbsp soy milk (to thin)</li></ul>
+<h3 class="sub">To Wrap</h3>
+<ul class="rl"><li>Large burrito wraps</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Preheat your oven to 375°F.</li><li>Add the olive oil, diced tofu, bell peppers, red onion, and jalapeños to a baking dish. Squeeze the juice of ½ lime over top, then sprinkle with the Cajun seasoning, onion powder, and salt. Toss everything together until well coated.</li><li>Cover the dish tightly and bake for 20 minutes. Keeping it covered allows the tofu and veggies to steam and stay juicy while soaking up all the flavour.</li><li>Remove from the oven and stir in the vegan mozzarella and cheddar.</li><li>Cover again and bake for another 15 minutes, until the cheese is melted and gooey.</li><li>Mix all the Cajun lime mayo ingredients together until smooth (inferred - the caption only lists the mayo ingredients).</li><li>Spoon some of the Cajun mayo into the burrito wrap and then the cheesy Cajun tofu mixture into burrito and wrap and then fry in a pan with a pinch of oil!</li></ol>
+<h3 class="sec">Note</h3>
+<p>From the caption of @plantbasedmace_&#x27;s reel, transcribed verbatim; vegan as written. The caption&#x27;s ingredient list doesn&#x27;t include the burrito wraps - added here so grocery lists catch them. The caption also lists the mayo ingredients without a mixing step (inferred above). Makes about 4 burritos.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>bell peppers (2), red onion, jalapeños, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>extra-firm tofu</span></div><div class="shop-row"><span class="shop-k">refrigerated</span><span>vegan mozzarella, vegan cheddar, vegan mayo, soy milk</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>olive oil, Cajun seasoning, onion powder, salt, paprika, garlic powder, cumin</span></div><div class="shop-row"><span class="shop-k">bakery</span><span>large burrito wraps</span></div></details>
+   <p class="src">From @plantbasedmace_ (Macie). Reel: https://www.instagram.com/reel/Da3IbwZxS9L/ Transcribed verbatim from the caption, vegan as written. The caption&#x27;s ingredient list doesn&#x27;t include the burrito wraps, and the mayo has no mixing step - both inferred.</p>
+   <a class="notion" href="https://app.notion.com/p/Tofu-Cajun-Fajita-Burrito-3c2302d3e376815ebca1fbfdd6e7f3d0" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3be302d3d1ef">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Mayak Eggs (Korean Marinated Eggs)</h1>
+   <div class="meta big">15 min · serves 2</div>
+   <div class="pills"><span class="pill">korean</span><span class="pill">sides</span><span class="pill">lunch</span><span class="pill">high protein</span><span class="pill">spicy</span></div>
+   <p>Source: <a href="https://www.cookerru.com/mayak-eggs/" target="_blank" rel="noopener">https://www.cookerru.com/mayak-eggs/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Eggs</h3>
+<ul class="rl"><li>6 large eggs, at room temperature</li><li>1 tbsp salt, for boiling</li><li>1 tbsp white vinegar, for boiling</li></ul>
+<h3 class="sub">Marinade</h3>
+<ul class="rl"><li>1/2 cup soy sauce</li><li>1/2 cup water</li><li>1/4 cup maple syrup or agave, regular honey works if you can&#x27;t find it</li><li>1/4 medium onion, diced</li><li>1 green onion, diced</li><li>3 cloves garlic, minced</li><li>2 chili peppers, diced</li><li>1 tbsp toasted sesame seeds</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Green onions, chopped</li><li>Dried seaweed flakes</li><li>Sesame oil</li><li>Cooked rice or noodles</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Add all the marinade ingredients to a bowl or container and mix well, scraping any sweetener off the bottom so it blends in.</li><li>Bring a pot of water to a boil, then add the salt and vinegar. Lower the heat to a gentle simmer and lower in each egg one at a time. Simmer for 6 minutes for jammy soft boiled eggs, or 10 minutes for hard boiled. Cold eggs from the fridge need about a minute longer, though the temperature swing can crack the shells.</li><li>Once the eggs are in, stir them gently in one direction for about 30 seconds to center the yolks. Meanwhile, prepare a large bowl of ice water.</li><li>When the timer goes off, move the eggs straight into the ice bath and let them cool completely, at least 5 to 10 minutes.</li><li>Gently peel the eggs and add them to the marinade. Cover tightly and refrigerate overnight, or at least 6 hours.</li><li>To serve, place an egg over a bed of rice and top with green onion, seaweed flakes, and a drizzle of sesame oil. They are also great over a bowl of noodles.</li></ol>
+<h3 class="sec">Note</h3>
+<p>These keep about 3 to 4 days in the fridge and taste even better the next day as they soak up more flavor. Any leftover marinade is great for stir-frying vegetables, meat, or noodles.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>onion, green onion, garlic, chili peppers</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>soy sauce, maple syrup (or agave), toasted sesame seeds, white vinegar, salt, sesame oil, dried seaweed flakes</span></div><div class="shop-row"><span class="shop-k">protein</span><span>eggs</span></div></details>
+   <p class="src">From Cookerru (cookerru.com), recipe by Elle. The original uses honey; maple syrup or agave keeps it plant-based.</p>
+   <a class="notion" href="https://app.notion.com/p/Mayak-Eggs-Korean-Marinated-Eggs-3be302d3e37681adb45df7cab6e5d1ef" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3bd302d377b3">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Crack Sauce Crispy Rice Salad</h1>
+   <div class="meta big">serves 3</div>
+   <div class="pills"><span class="pill">salad</span><span class="pill">spicy</span><span class="pill">high protein</span><span class="pill">thai</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/DcBzNs4oNy6/" target="_blank" rel="noopener">https://www.instagram.com/reel/DcBzNs4oNy6/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Crack Sauce</h3>
+<ul class="rl"><li>Tahini</li><li>Crispy chilli oil</li><li>Soy sauce</li><li>Maple syrup</li><li>Rice wine vinegar</li><li>Lime juice</li><li>Garlic, grated</li></ul>
+<h3 class="sub">Crispy Rice</h3>
+<ul class="rl"><li>Cooked rice</li><li>Crispy chilli oil (for the spicy edge)</li><li>Cooking spray</li></ul>
+<h3 class="sub">Salad</h3>
+<ul class="rl"><li>Grilled prawns (crispy tofu works as a sub to keep it plant-based)</li><li>Cucumber, chopped</li><li>Bell pepper</li><li>Edamame</li><li>Carrot, peeled into ribbons</li><li>Thai basil</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Sesame seeds</li><li>Thai basil</li><li>Lime wedge</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Whisk the tahini, crispy chilli oil, soy sauce, maple syrup, rice wine vinegar, lime juice and grated garlic into a smooth dressing, loosening with a splash of water until it&#x27;s pourable.</li><li>Toss the cooked rice with crispy chilli oil to coat, spread it out on a parchment-lined tray, spritz with cooking spray, and bake until crispy (inferred - the rice goes onto the tray already coated and the reel doesn&#x27;t show the oven temp or bake time).</li><li>Grill the prawns until lightly charred (inferred - the prawns are pre-marinated on screen but the marinade isn&#x27;t shown; swap in crispy tofu to keep it plant-based).</li><li>Add the cucumber, bell pepper, edamame, carrot ribbons and thai basil to a large bowl with the crispy rice and prawns.</li><li>Pour the crack sauce over everything and toss to coat.</li><li>Plate and finish with sesame seeds, more thai basil, and a squeeze of lime.</li></ol>
+<h3 class="sec">Note</h3>
+<p>The reel only labels the ingredients on screen - it doesn&#x27;t give quantities, the oven temp or bake time for the crispy rice, or the prawn marinade, so amounts are left out here. Not vegan as written (grilled prawns); crispy tofu works as a sub.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cucumber, bell pepper, carrot, thai basil, garlic, lime, edamame</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>tahini, crispy chilli oil, soy sauce, maple syrup, rice wine vinegar, rice, cooking spray, sesame seeds</span></div><div class="shop-row"><span class="shop-k">protein</span><span>prawns (or crispy tofu)</span></div></details>
+   <p class="src">From @thegoodbite (The Good Bite). Reel: https://www.instagram.com/reel/DcBzNs4oNy6/ The reel only shows ingredient names on screen, so there are no quantities, oven temp or bake time. Not vegan as written - it uses grilled prawns; crispy tofu works as a sub.</p>
+   <a class="notion" href="https://app.notion.com/p/Crack-Sauce-Crispy-Rice-Salad-3bd302d3e37681e8b1ebe7c9557977b3" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3bc302d30ed5">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Spicy Korean Cold Noodles</h1>
+   <div class="meta big">noodles</div>
+   <div class="pills"><span class="pill">noodles</span><span class="pill">korean</span><span class="pill">spicy</span><span class="pill">cold</span><span class="pill">lunch</span><span class="pill">vegan</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/Da0sXuwutGI/" target="_blank" rel="noopener">https://www.instagram.com/reel/Da0sXuwutGI/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Sauce</h3>
+<ul class="rl"><li>2-3 tbsp gochujang</li><li>1 tbsp gochugaru</li><li>2 tbsp soy sauce</li><li>2 tsp sesame oil</li><li>2 tbsp rice vinegar</li><li>Maple syrup or agave, to taste (regular honey works if you prefer)</li><li>Minced garlic</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Somen noodles</li><li>Cucumber, sliced</li><li>Optional: runny egg on top (creator&#x27;s suggestion; use a vegan egg or skip to keep it plant-based)</li></ul>
+<h3 class="sec">Instructions</h3>
+<p>(Method inferred from the reel&#x27;s visuals - the caption lists ingredients only.)</p>
+<ol class="rl"><li>Whisk the gochujang, gochugaru, soy sauce, sesame oil, rice vinegar, maple syrup or agave, and minced garlic into a smooth sauce.</li><li>Cook the somen noodles per package (about 2-3 minutes), then rinse under cold water and drain well so they&#x27;re chilled.</li><li>Add the cold noodles to a bowl or jar and top with sliced cucumber.</li><li>Pour the sauce over, toss to coat, and eat cold.</li></ol>
+<h3 class="sec">Tip</h3>
+<p>Even better with a runny egg on top (creator&#x27;s suggestion). For a vegan version skip it or use a soft vegan egg; a regular runny egg works if you eat eggs.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cucumber, garlic</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>gochujang, gochugaru, soy sauce, sesame oil, rice vinegar, maple syrup or agave (or honey), somen noodles</span></div><div class="shop-row"><span class="shop-k">optional</span><span>runny egg</span></div></details>
+   <p class="src">From @mariannas_pantry (Marianna Moore). Reel: https://www.instagram.com/reel/Da0sXuwutGI/ Caption calls for honey - written here as maple syrup or agave since Josh is plant-based; regular honey works if you prefer. Runny egg is the creator&#x27;s optional topping - skip it or use a vegan egg to keep it plant-based. Method inferred from the reel (caption lists ingredients only).</p>
+   <a class="notion" href="https://app.notion.com/p/Spicy-Korean-Cold-Noodles-3bc302d3e376818fab27c376aa440ed5" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3bc302d3b33a">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Chinese Braised Tofu with Green Onion (Scallion Tofu)</h1>
+   <div class="meta big">20 min · serves 2</div>
+   <div class="pills"><span class="pill">tofu</span><span class="pill">chinese</span><span class="pill">braised</span><span class="pill">dinner</span><span class="pill">vegan</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/DYSVrq8xGfK/" target="_blank" rel="noopener">https://www.instagram.com/reel/DYSVrq8xGfK/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Main</h3>
+<ul class="rl"><li>4-5 green onions (about 50g), diagonally cut, white and green parts separated</li><li>1 block firm tofu (about 400g)a</li><li>2 tbsp neutral oil</li><li>Red chilies (optional, for garnish and heat)</li></ul>
+<h3 class="sub">Sauce</h3>
+<ul class="rl"><li>1.5 tbsp soy sauce</li><li>0.5 tbsp dark soy sauce</li><li>2 tsp vegan oyster sauce (mushroom-based; regular oyster sauce works if you can&#x27;t find the vegan one)</li><li>1 tsp sugar</li><li>½ tbsp cornstarch</li><li>2/3 cup water</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Prepare the green onions by cutting them diagonally. Separate the white parts from the green parts. Use a spoon to cut the firm tofu into bite-sized pieces - the rough surface helps the tofu absorb more flavour.</li><li>In a small bowl, mix the soy sauce, dark soy sauce, vegan oyster sauce, sugar, cornstarch, and water. Set aside.</li><li>Heat a nonstick pan over medium heat. Add the neutral oil, then add the tofu. Pan-fry until both sides are golden, about 3-4 minutes per side.</li><li>Make space in the pan and add the white parts of the green onion. Stir-fry for about 1 minute until fragrant.</li><li>Stir the sauce again before adding it (the cornstarch may settle at the bottom), pour it in, cover, and simmer for 2-3 minutes until thick and glossy.</li><li>Add the green parts of the green onion and gently toss everything together. Optional to add red chilies. Serve hot with steamed rice.</li></ol>
+<h3 class="sec">Tip</h3>
+<p>Using a spoon instead of a knife to cut the tofu creates rough edges that soak up more of the savoury brown sauce. Vegan note: the creator makes this vegan by swapping the oyster sauce for vegetarian (mushroom-based) oyster sauce, or using extra soy sauce with a little sugar.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>green onions/scallions, red chilies (optional)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>firm tofu, neutral oil, soy sauce, dark soy sauce, vegan oyster sauce, sugar, cornstarch</span></div></details>
+   <p class="src">From @thecrystalcookbook (Crystal Liang). Reel: https://www.instagram.com/reel/DYSVrq8xGfK/ Full recipe: https://thecrystalcookbook.com/chinese-braised-tofu-with-green-onion/ The reel caption doesn&#x27;t list the recipe (she links to her site), so ingredients and steps here are from her site recipe. Calls for oyster sauce - written here as vegan (mushroom-based) oyster sauce; regular works if you can&#x27;t find the vegan one.</p>
+   <a class="notion" href="https://app.notion.com/p/Chinese-Braised-Tofu-with-Green-Onion-Scallion-Tofu-3bc302d3e3768122933ec533a7b5b33a" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3bc302d327ef">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Bang Bang Tofu</h1>
+   <div class="meta big">tofu</div>
+   <div class="pills"><span class="pill">tofu</span><span class="pill">bang bang</span><span class="pill">spicy</span><span class="pill">dinner</span><span class="pill">vegan</span></div>
+   <p>Source: <a href="https://www.instagram.com/reel/Da2--KHvK2_/" target="_blank" rel="noopener">https://www.instagram.com/reel/Da2--KHvK2_/</a></p>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Tofu</h3>
+<ul class="rl"><li>1 block extra firm high-protein tofu</li><li>1 tbsp nutritional yeast</li><li>½ tbsp mushroom seasoning (optional - creator uses Trader Joe&#x27;s)</li><li>1 tsp white pepper</li><li>1 tsp salt</li><li>2 tbsp cornstarch</li><li>1 tbsp oil</li><li>1 tbsp soy sauce</li></ul>
+<h3 class="sub">Bang Bang Sauce</h3>
+<ul class="rl"><li>1 tbsp sriracha</li><li>2 tbsp vegan mayonnaise (regular works if you can&#x27;t find the vegan one)</li><li>3 tbsp sweet chili sauce</li><li>2 tbsp sambal oelek chili garlic sauce</li><li>½ tbsp rice vinegar</li><li>Chopped cilantro</li><li>Juice of ½ lemon</li><li>1 tsp salt</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Jasmine rice</li><li>Sesame seeds</li><li>Extra cilantro</li><li>Fresh lemon</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Tear the tofu into bite-sized pieces instead of cutting it into cubes. Those rough edges get extra crispy in the air fryer and hold onto more sauce.</li><li>Add the nutritional yeast, mushroom seasoning (if using), white pepper, salt, cornstarch, oil, and soy sauce. Toss until every piece is evenly coated.</li><li>Air fry at 400°F for 15-20 minutes, shaking the basket halfway through, until the tofu is golden brown and crispy.</li><li>While the tofu cooks, whisk together the vegan mayo, sweet chili sauce, sambal oelek, sriracha, rice vinegar, cilantro, lemon juice, and salt until smooth.</li><li>Toss the crispy tofu in the bang bang sauce until fully coated.</li><li>Serve over a bed of jasmine rice and garnish with sesame seeds, extra cilantro, and a squeeze of fresh lemon juice.</li></ol>
+<h3 class="sec">Tip</h3>
+<p>Don&#x27;t skip tearing the tofu - those craggy edges are the secret to getting the crispiest texture and soaking up every bit of that bang bang sauce.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cilantro, lemon</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>extra firm tofu, nutritional yeast, mushroom seasoning (optional), cornstarch, neutral oil, soy sauce, vegan mayonnaise, sweet chili sauce, sambal oelek chili garlic sauce, sriracha, rice vinegar, jasmine rice, sesame seeds</span></div><div class="shop-row"><span class="shop-k">spices</span><span>white pepper, salt</span></div></details>
+   <p class="src">From @platedbysimoni (Simoni Patel). Reel: https://www.instagram.com/reel/Da2--KHvK2_/ Calls for mayonnaise - written here as vegan mayonnaise since Josh is plant-based; regular works if you can&#x27;t find the vegan one.</p>
+   <a class="notion" href="https://app.notion.com/p/Bang-Bang-Tofu-3bc302d3e376812db6b8f1df1b8d27ef" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3bc302d35a64">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Crispy Tofu Caesar Wrap</h1>
+   <div class="meta big">tofu</div>
+   <div class="pills"><span class="pill">tofu</span><span class="pill">wrap</span><span class="pill">caesar</span><span class="pill">lunch</span><span class="pill">vegan</span></div>
+   <h3 class="sec">Ingredients</h3>
+<h3 class="sub">Crispy Tofu Sticks</h3>
+<ul class="rl"><li>1 block extra firm tofu</li><li>Flour, for dredging</li><li>Soy milk, for dredging</li><li>Breadcrumbs</li><li>Garlic powder</li><li>Onion powder</li><li>Paprika</li><li>Dill</li><li>Salt</li><li>Neutral oil (vegetable or canola), for frying</li></ul>
+<h3 class="sub">Vegan Caesar Dressing</h3>
+<ul class="rl"><li>1/2 cup vegan mayo</li><li>1.5 tsp lemon juice</li><li>1 tsp Dijon</li><li>1/2 tsp agave</li><li>1/4 tsp vegan fish sauce (optional)</li><li>1/2 tsp vegan Worcestershire (regular works if you can&#x27;t find vegan)</li><li>1/4 tsp Tabasco</li><li>1 tsp chopped capers</li><li>2 small cloves garlic, finely grated</li><li>1/4 tsp black pepper</li><li>1 tbsp soy milk (more if needed)</li><li>Optional splash of red wine vinegar</li></ul>
+<h3 class="sub">To Assemble</h3>
+<ul class="rl"><li>1 large tortilla</li><li>Garlic vegan mayo (vegan garlic aioli)</li><li>Vegan mozzarella</li><li>Caesar salad (premixed)</li><li>Vegan bacon</li><li>Vegan parm</li></ul>
+<h3 class="sec">Instructions</h3>
+<h3 class="sub">Crispy Tofu Sticks</h3>
+<ol class="rl"><li>Cut a block of extra firm tofu in half vertically, then slice into tofu sticks.</li><li>Season breadcrumbs with garlic powder, onion powder, paprika, dill, and salt.</li><li>Set up 3 bowls: flour, soy milk, seasoned breadcrumbs.</li><li>Coat each tofu stick: flour, soy milk, breadcrumbs, soy milk, breadcrumbs.</li><li>Fry in neutral oil (vegetable or canola) until golden and crispy.</li></ol>
+<h3 class="sub">Vegan Caesar Dressing</h3>
+<ol class="rl"><li>Mix all dressing ingredients together, adding more soy milk if needed. (Method inferred - the creator listed the dressing as ingredients only.)</li></ol>
+<h3 class="sub">Assemble the Wrap</h3>
+<ol class="rl"><li>Spread garlic vegan mayo (creator used Hellmann&#x27;s vegan garlic aioli) on a large tortilla.</li><li>Add vegan mozzarella.</li><li>Add Caesar salad (premix it all together!).</li><li>Add extra vegan bacon.</li><li>Add 3 crispy tofu sticks.</li><li>Drizzle with extra Caesar dressing.</li><li>Top with extra vegan parm.</li><li>Roll tightly and cook in a frying pan for about 30 seconds per side, until lightly crisped.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>romaine lettuce, lemon, garlic</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>extra firm tofu, flour, breadcrumbs, soy milk, neutral oil (vegetable or canola), large tortillas, vegan mayo, vegan garlic aioli, Dijon mustard, agave, vegan fish sauce (optional), vegan Worcestershire, Tabasco, capers, red wine vinegar (optional), vegan mozzarella, vegan bacon, vegan parmesan</span></div><div class="shop-row"><span class="shop-k">spices</span><span>garlic powder, onion powder, paprika, dill, salt, black pepper</span></div></details>
+   <p class="src">From @plantbasedmace_ (Macie). Reel: https://www.instagram.com/reel/DZaw6LghqPL/  Calls for Worcestershire - written here as vegan Worcestershire since the regular kind usually contains anchovy; regular works if you can&#x27;t find the vegan one.</p>
+   <a class="notion" href="https://app.notion.com/p/Crispy-Tofu-Caesar-Wrap-3bc302d3e376819880f9fef1298c5a64" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3b9302d3817c">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Silken Tofu Shiitake Thai Curry with Coconut Rice</h1>
+   <div class="meta big">serves 2</div>
+   <div class="pills"><span class="pill">tofu</span><span class="pill">thai</span><span class="pill">curry</span><span class="pill">lunch</span><span class="pill">budget</span></div>
+   <h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 pack silken tofu</li><li>60g fresh shiitake mushrooms</li><li>180g jasmine rice</li><li>60% of a 250ml coconut milk bottle</li><li>1 tablespoon Thai red curry paste</li></ul>
+<h3 class="sec">Pantry</h3>
+<ul class="rl"><li>Sesame oil</li><li>Vegan fish sauce</li><li>Sugar</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Cut silken tofu into rectangular shapes. Drain the water, pan fry them in sesame oil until set.</li><li>Add a spoon of red Thai curry in the middle of the pan with some coconut milk or cream and cook it until oil separates.</li><li>Add shiitake mushrooms, more coconut milk. Cover the lid and cook for 6 mins.</li><li>Finish off with some sugar, vegan fish sauce, cilantro.</li><li>For the coconut rice, traditionally you make the rice in coconut milk. The creator used precooked rice mixed with coconut milk and cilantro.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>shiitake mushrooms, cilantro</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>silken tofu, jasmine rice, coconut milk, thai red curry paste, sesame oil, vegan fish sauce</span></div><div class="shop-row"><span class="shop-k">spices</span><span>sugar</span></div></details>
+   <p class="src">From @brokemeal (Noona), filmed while traveling in Thailand. A cheap-but-fancy budget meal - about 87 baht (~$2.38 USD) for 2 meals. Reel: https://www.instagram.com/reel/DZmRt12yu1f/ Calls for vegan fish sauce; if you can&#x27;t find it, regular fish sauce works.</p>
+   <a class="notion" href="https://app.notion.com/p/Silken-Tofu-Shiitake-Thai-Curry-with-Coconut-Rice-3b9302d3e37681eba552c7e32c3f817c" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3aa302d3153f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Za&#x27;atar Green Olive Grilled Cheese</h1>
+   <div class="meta big">15 min · serves 1</div>
+   <div class="pills"><span class="pill">vegetarian</span><span class="pill">lunch</span><span class="pill">comfort food</span><span class="pill">quick</span></div>
+   <h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>Italian bread, sliced</li><li>Softened butter</li><li>Castelvetrano green olives, pitted and roughly chopped</li><li>Fresh mozzarella, sliced</li><li>Za&#x27;atar seasoning</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Butter both sides of each slice of bread, then generously sprinkle the buttered sides with za&#x27;atar.</li><li>Heat a skillet over medium heat. Place the slices in the pan with one buttered side down and toast for 3–4 minutes, until golden and crisp. These toasted sides will become the inside of the sandwich.</li><li>Flip the bread. Layer one slice with fresh mozzarella, chopped olives, and an extra sprinkle of za&#x27;atar. Top with the second slice of bread.</li><li>Reduce the heat to medium-low, cover, and cook for 3–4 minutes, until the cheese begins to melt. Flip carefully, cover again, and cook another 3–4 minutes until the bread is deeply golden and the cheese is completely melted.</li><li>Slice and serve warm.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">bakery</span><span>Italian bread</span></div><div class="shop-row"><span class="shop-k">dairy</span><span>softened butter, fresh mozzarella</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>Castelvetrano green olives (pitted and roughly chopped), za&#x27;atar seasoning</span></div></details>
+   <p class="src">From @courtmakeshome (Courtney).</p>
+   <a class="notion" href="https://app.notion.com/p/Za-atar-Green-Olive-Grilled-Cheese-3aa302d3e37681878f61d4db2ca2153f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3a9302d3e560">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Mapo Tofu Udon</h1>
+   <div class="meta big">vegan</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">tofu</span><span class="pill">easy</span><span class="pill">summer</span></div>
+   <h3 class="sec">Mapo Tofu Crumble</h3>
+<ul class="rl"><li>300g medium firm tofu (crumbled)</li><li>1/2 tbsp oil</li><li>2 cloves garlic</li><li>1 spring onion</li><li>1/2 tbsp ginger paste</li><li>1 tbsp chili crisp oil (preferably something with sichuan peppercorns)</li><li>1 tbsp chilli bean sauce (i used doubanjiang)</li><li>1 tsp msg (optional)</li><li>1 tsp black vinegar</li></ul>
+<h3 class="sec">Creamy Tofu Sauce</h3>
+<ul class="rl"><li>300g silken tofu</li><li>1/2 tbsp white miso paste</li><li>1 tbsp nutritional yeast</li><li>1/2 tbsp sesame paste</li><li>salt to taste</li></ul>
+<h3 class="sec">Noodles</h3>
+<ul class="rl"><li>frozen udon noodles</li></ul>
+<h3 class="sec">Garnish</h3>
+<ul class="rl"><li>spring onion greens</li><li>chilli oil</li></ul>
+<h3 class="sec">Instructions (inferred - not given in the reel)</h3>
+<ol class="rl"><li>Crumble the medium firm tofu. Heat the oil in a pan and fry the tofu with the garlic, spring onion and ginger paste.</li><li>Stir in the chili crisp oil, chilli bean sauce, msg and black vinegar to make the mapo crumble.</li><li>Blend the silken tofu with the white miso paste, nutritional yeast, sesame paste and salt until creamy.</li><li>Cook the frozen udon noodles.</li><li>Toss the udon with the creamy tofu sauce, top with the mapo crumble, and garnish with spring onion greens and chilli oil.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, spring onion</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>medium firm tofu, silken tofu, frozen udon noodles, oil, ginger paste, chili crisp oil (with sichuan peppercorns), chilli bean sauce (doubanjiang), msg (optional), black vinegar, white miso paste, nutritional yeast, sesame paste, chilli oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt</span></div></details>
+   <p class="src">From @prrrunch (prunch | priyansh parekh), inspired by @audreyishome. The reel lists ingredients only with no method, so the instructions here are inferred.</p>
+   <a class="notion" href="https://app.notion.com/p/Mapo-Tofu-Udon-3a9302d3e37681fa9bb0f75fed11e560" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3a8302d38bc5">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Crispy Miso Smashed Potato Salad</h1>
+   <div class="meta big">45 min · serves 4</div>
+   <div class="pills"><span class="pill">salad</span><span class="pill">spicy</span><span class="pill">meal prep</span></div>
+   <h3 class="sec">Potatoes</h3>
+<ul class="rl"><li>10-12 baby potatoes</li><li>salt (for the boiling water)</li><li>olive oil, for drizzling</li><li>salt, black pepper, paprika</li></ul>
+<h3 class="sec">Salad</h3>
+<ul class="rl"><li>1/2 cucumber, thinly sliced</li><li>2-3 tbsp fresh coriander (cilantro), chopped</li><li>spring onion, sliced</li><li>1 tbsp white sesame seeds</li><li>1 tbsp black sesame seeds</li></ul>
+<h3 class="sec">Miso Sauce</h3>
+<ul class="rl"><li>3 tbsp of mayo</li><li>3 tbsp of yoghurt</li><li>1-2 tbsp chilli crisp</li><li>1 tbsp soy sauce</li><li>1 1/2 tbsp miso paste</li><li>1 tbsp rice wine vinegar</li><li>1/2 tbsp garlic powder</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Boil the potatoes in salted water until soft and cooked through.</li><li>Slice the cucumber thinly while the potatoes cook.</li><li>Preheat the oven to 190C / 375F.</li><li>Lay the potatoes on a parchment-lined baking sheet and smash each one down flat.</li><li>Season with salt, pepper and paprika, then drizzle olive oil over the top.</li><li>Bake for 15 minutes, or until crispy - timing varies with potato size and oven.</li><li>Mix all the sauce ingredients in a bowl. Add the chilli crisp a little at a time if you cannot take much heat.</li><li>Add the cucumber, coriander, spring onion, sesame seeds and crispy smashed potatoes to the sauce and mix well.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>baby potatoes, cucumber, spring onion, fresh coriander (cilantro)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>mayo, chilli crisp, soy sauce, white miso paste, rice wine vinegar, olive oil, white sesame seeds, black sesame seeds</span></div><div class="shop-row"><span class="shop-k">dairy</span><span>yoghurt</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, black pepper, paprika, garlic powder</span></div></details>
+   <p class="src">Add chilli crisp gradually if you want it milder. From @melaniebites - she calls it the perfect summer snack, a good side for a main, and great for meal prep through the week.</p>
+   <a class="notion" href="https://app.notion.com/p/Crispy-Miso-Smashed-Potato-Salad-3a8302d3e37681828a3af2c1c9178bc5" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3a2302d3dcd6">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Tofu Burrata Sandwich</h1>
+   <div class="meta big">35 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">lunch</span><span class="pill">high protein</span><span class="pill">tofu</span></div>
+   <h3 class="sec">Tofu</h3>
+<ul class="rl"><li>1/2 block tofu (fava bean tofu, soy-free)</li><li>1 tbsp avocado oil</li><li>pinch salt</li><li>black pepper</li><li>garlic powder</li><li>smoked paprika</li><li>1 tsp coconut aminos</li></ul>
+<h3 class="sec">Cashew Burrata</h3>
+<ul class="rl"><li>1 cup raw cashews, soaked 25 min in hot water (drained &amp; rinsed)</li><li>~1/2 cup water (blend to burrata consistency)</li><li>squeeze of lemon juice</li><li>1.5 tbsp nutritional yeast</li><li>pinch salt</li></ul>
+<h3 class="sec">Cilantro Chimichurri</h3>
+<ul class="rl"><li>big handful fresh parsley</li><li>1/2 cup fresh cilantro</li><li>1 garlic clove</li><li>lemon zest</li><li>2 tbsp lemon juice</li><li>1 tbsp red wine vinegar</li><li>1 tsp red pepper flakes</li><li>1 tsp dried oregano</li><li>salt &amp; pepper to taste</li><li>2/3 cup olive oil</li></ul>
+<h3 class="sec">Assembly</h3>
+<ul class="rl"><li>bread (not specified in original - add your choice)</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Slice the tofu into cutlets. Heat the avocado oil in a pan over medium heat. Season the tofu with salt, black pepper, garlic powder, smoked paprika, and coconut aminos. Cook 3-4 minutes per side, until golden and lightly crispy.</li><li>Cashew burrata: blend the soaked, drained cashews with the water, lemon juice, and nutritional yeast until smooth and creamy. Adjust the amount of water to get a burrata-like consistency.</li><li>Cilantro chimichurri: combine the parsley, cilantro, garlic, lemon zest, lemon juice, red wine vinegar, red pepper flakes, oregano, salt, pepper, and olive oil until smooth.</li><li>Spread a generous layer of cashew burrata on the bread. Add the cooked tofu slices, a handful of arugula, and ~1/2 cup sun-dried or roasted cherry tomatoes, then drizzle with cilantro chimichurri and sprinkle on extra burrata if you like. Close the sandwich and serve immediately.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>parsley, cilantro, garlic, lemon, arugula, sun-dried or roasted cherry tomatoes</span></div><div class="shop-row"><span class="shop-k">protein</span><span>tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>bread, avocado oil, coconut aminos, raw cashews, nutritional yeast, red wine vinegar, olive oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, black pepper, garlic powder, smoked paprika, red pepper flakes, dried oregano</span></div></details>
+   <p class="src">Bread was added to the ingredients since it is a sandwich but no bread was listed in the original - adjust to your preferred loaf. Josh usually uses fava bean tofu because it is soy-free. Arugula and sun-dried or roasted cherry tomatoes were added from the dish photo - they appear in the photo but were not in the original written recipe.</p>
+   <a class="notion" href="https://app.notion.com/p/Tofu-Burrata-Sandwich-3a2302d3e3768184b373ded1238ddcd6" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r3a2302d3dd1d">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Spicy Doenjang Jjigae (Korean Soybean Stew)</h1>
+   <div class="meta big">30 min · serves 6</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">spicy</span><span class="pill">comfort food</span><span class="pill">tofu</span></div>
+   <h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 tbsp extra virgin olive oil</li><li>1 tbsp toasted sesame oil</li><li>2 tbsp gochugaru</li><li>1/4 cup diced onion</li><li>2 cloves garlic, minced</li><li>3 green onions, greens and whites separated</li><li>3 to 4 large shiitake mushrooms, sliced</li><li>1/2 cup Korean squash or zucchini</li><li>1 cup Yukon gold potatoes (or any potatoes)</li><li>3 tbsp doenjang</li><li>2 tbsp soup soy sauce</li><li>2 to 3 cups vegetable stock</li><li>2 2-inch squares dashima (dried kelp)</li><li>16 oz tofu (soft, medium, firm, or extra firm), sliced</li><li>1 green chili pepper or jalapeño, seeded and thinly sliced</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Steamed white rice</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>To a large ddukbaeggi (Korean clay pot) or medium Dutch oven over low heat, add sesame oil, olive oil, and gochugaru. Use chopsticks or a wooden spoon to stir the gochugaru in the oil so that it doesn&#x27;t burn until it begins to foam (about 1 to 2 minutes). Then, add the garlic, onion, green onion (white parts only), mushrooms, zucchini, and potatoes. Sauté the vegetables in the chili-infused oil until fragrant, about 2 minutes.</li><li>Add the doenjang and stir until the vegetables are evenly coated. Then, deglaze the pot with soy sauce. Again, stir the vegetables so they are evenly coated. Add vegetable stock and raise the heat to medium-high. Add your dashima and bring your soup to a boil before reducing your heat to medium. Allow your soup to cook for an additional 10 minutes, until your potatoes are fork tender.</li><li>Add your tofu and green chili pepper and cook for an additional 5 minutes, giving your tofu some time to suck up all the flavors. Remove the dried kelp and garnish with green onion (green parts).</li></ol>
+<p>💡 Stir the gochugaru into the oil low and slow until it foams but doesn&#x27;t burn - that toasted chili base is what gives the stew its deep flavor.</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>onion, garlic, green onions, shiitake mushrooms, Korean squash or zucchini, Yukon gold potatoes, green chili pepper or jalapeño</span></div><div class="shop-row"><span class="shop-k">protein</span><span>tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>extra virgin olive oil, toasted sesame oil, doenjang, soup soy sauce, vegetable stock, dashima (dried kelp)</span></div><div class="shop-row"><span class="shop-k">spices</span><span>gochugaru</span></div></details>
+   <p class="src">Any tofu firmness works. The dashima (dried kelp) deepens the broth&#x27;s umami - pull it out before serving.</p>
+   <a class="notion" href="https://app.notion.com/p/Spicy-Doenjang-Jjigae-Korean-Soybean-Stew-3a2302d3e37681d586daca39dc9fdd1d" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r339302d35f81">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Sautéed Lentil Bowl</h1>
+   <div class="meta big">35 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">lunch</span><span class="pill">dinner</span><span class="pill">bowl</span><span class="pill">high protein</span><span class="pill">meal prep</span></div>
+   <h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>1 cup dry green lentils, rinsed well</li><li>3 cups water</li><li>1 vegetable bouillon cube</li><li>1 tbsp extra virgin olive oil, divided</li><li>1 tsp cumin seeds</li><li>1 tsp red pepper flakes (optional)</li><li>½ medium red onion, thinly sliced</li><li>3 cloves garlic, sliced or crushed</li><li>½ tsp coriander</li><li>1 small zucchini, thinly sliced (or bell pepper)</li><li>5 sprigs fresh thyme, de-stemmed</li><li>Chili oil, for serving</li><li>Salt and pepper to taste</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Hummus</li><li>Rice</li><li>Chili oil drizzle</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Add lentils, water, and bouillon cube to a large saucepan. Bring to a boil, then reduce to a simmer and cook until tender, 15–17 minutes. Drain any remaining liquid and set aside.</li><li>While the lentils finish up, warm a large skillet over medium heat. Add ½ tbsp of the olive oil, then the cumin seeds and red pepper flakes. Sauté about 1 minute to toast the cumin.</li><li>Add the onion with a pinch of salt and sauté until softened. Splash in a little water or broth to deglaze if needed.</li><li>Add the garlic and coriander, stirring frequently for about 1 minute until fragrant.</li><li>Add the zucchini and sauté until the slices start to brown and soften.</li><li>Add the remaining ½ tbsp oil, the cooked lentils, and thyme. Sauté everything together for 3–4 minutes to coat the lentils. Season with salt and pepper to taste.</li><li>To serve, smear a generous layer of hummus on your plate, top with the lentils, and finish with a drizzle of chili oil. Serve with rice on the side.</li></ol>
+<div class="note"><span class="note-i">💡</span><div>The hummus base is the move here — don&#x27;t skip it. It makes the whole bowl feel way more complete.</div></div>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>red onion, garlic, zucchini or bell pepper, fresh thyme</span></div><div class="shop-row"><span class="shop-k">protein</span><span>green lentils</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>olive oil, vegetable bouillon cube, water, hummus, rice, chili oil</span></div><div class="shop-row"><span class="shop-k">spices</span><span>cumin seeds, red pepper flakes, coriander, salt, pepper</span></div></details>
+   
+   <a class="notion" href="https://app.notion.com/p/Saut-ed-Lentil-Bowl-339302d3e37681a6a2d2cc59dd3c5f81" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d33958">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Bagel with Cream Cheese</h1>
+   <div class="meta big">5 min · serves 1</div>
+   <div class="pills"><span class="pill">vegetarian</span><span class="pill">breakfast</span><span class="pill">quick</span><span class="pill">staples</span></div>
+   
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">pantry</span><span>bagels</span></div><div class="shop-row"><span class="shop-k">dairy</span><span>cream cheese</span></div></details>
+   
+   <a class="notion" href="https://app.notion.com/p/Bagel-with-Cream-Cheese-338302d3e37681bab297cbce28353958" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d33e1f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Breakfast Smoothie</h1>
+   <div class="meta big">5 min · serves 1</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">breakfast</span><span class="pill">quick</span><span class="pill">staples</span></div>
+   
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>mixed frozen fruit</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>orange juice</span></div></details>
+   
+   <a class="notion" href="https://app.notion.com/p/Breakfast-Smoothie-338302d3e37681a9a9c0e28a16653e1f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d3da97">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Jalapeño Tofu Breakfast Burrito</h1>
+   <div class="meta big">35 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">breakfast</span><span class="pill">comfort food</span><span class="pill">spicy</span></div>
+   <div class="note"><span class="note-i">🌯</span><div>Same filling as the Jalapeño Tofu Breakfast Tacos — just wrapped up in a big flour tortilla. Make the scramble exactly the same way, then roll it up.</div></div>
+<h3 class="sec">Ingredients</h3>
+<p>Everything from the Jalapeño Tofu Breakfast Tacos, plus:</p>
+<ul class="rl"><li>Large flour tortillas (1 per person)</li><li>Cooked rice (optional, to bulk it out)</li><li>Extra beans (optional)</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Salsa, hot sauce, guacamole, sliced jalapeños, cilantro</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Make the jalapeño tofu scramble exactly as in the Jalapeño Tofu Breakfast Tacos recipe.</li><li>Warm a large flour tortilla in a dry pan for about 30 seconds per side, or wrap in a damp paper towel and microwave for 20 seconds.</li><li>Load the center of the tortilla with the scramble. Add rice or beans if using, and any fixins you want inside.</li><li>Fold in the sides, then roll from the bottom up into a tight burrito. Serve immediately with salsa, hot sauce, and guac on the side.</li></ol>
+<div class="note"><span class="note-i">📢</span><div>Remind anyone who slept in that you cooked breakfast SO THE DISHES ARE ALL THEM.</div></div>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>red potatoes, red onion, jalapeño, cherry tomatoes, garlic, cilantro, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>firm silken tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>grapeseed or olive oil, veggie broth, nutritional yeast, Braggs Aminos or soy sauce, large flour tortillas, rice (optional), beans (optional)</span></div><div class="shop-row"><span class="shop-k">spices</span><span>smoked paprika, cumin, chili powder, salt</span></div><div class="shop-row"><span class="shop-k">condiments</span><span>salsa, hot sauce, guacamole</span></div></details>
+   <p class="src">Same filling as Jalapeño Tofu Breakfast Tacos — just wrapped up in a big tortilla instead. Add rice or beans inside to bulk it out.</p>
+   <a class="notion" href="https://app.notion.com/p/Jalape-o-Tofu-Breakfast-Burrito-338302d3e376816abe15cde1c5a2da97" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d3194a">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Jalapeño Tofu Breakfast Tacos</h1>
+   <div class="meta big">35 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">breakfast</span><span class="pill">tacos</span><span class="pill">spicy</span></div>
+   <div class="note"><span class="note-i">📢</span><div>Remind anyone who slept in that you cooked breakfast SO THE DISHES ARE ALL THEM.</div></div>
+<h3 class="sec">Ingredients</h3>
+<ul class="rl"><li>2 tbsp grapeseed or olive oil</li><li>2 red potatoes, sliced into ⅛-inch rounds</li><li>½ tsp salt</li><li>2 tsp smoked paprika, divided</li><li>2 tsp cumin, divided</li><li>⅓ cup veggie broth or water</li><li>1–2 jalapeños, sliced (to taste)</li><li>1 red onion, sliced</li><li>12 oz firm silken tofu</li><li>¼ cup nooch* (nutritional yeast)</li><li>1 tsp chili powder</li><li>2 garlic cloves, thinly sliced</li><li>1 cup cherry tomatoes, sliced</li><li>1 tbsp Braggs Aminos or soy sauce</li><li>Juice of 1 lime</li><li>¼ cup fresh cilantro, chopped</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>Tortillas (warmed)</li><li>Salsa, hot sauce, guacamole, sliced jalapeños, cilantro</li></ul>
+<h3 class="sec">Instructions</h3>
+<div class="note"><span class="note-i">💛</span><div>*Nooch = nutritional yeast, if you&#x27;re not cool like that.</div></div>
+<ol class="rl"><li>Heat the oil in a large lidded pan over medium heat. Add the potatoes and salt, tossing to coat. Stir for about 3 minutes to warm through.</li><li>Sprinkle over 1 tsp each of smoked paprika and cumin. Mix to coat, pour in the broth, stir, and put the lid on. Cook 5–7 minutes until potatoes have softened and the broth is mostly absorbed.</li><li>Add the onion and jalapeño straight into the pan with the potatoes. Sauté everything together until the onion is translucent and the jalapeño has softened, about 5 minutes.</li><li>Crumble in the tofu and sprinkle over the nooch, remaining smoked paprika, cumin, and chili powder. Toss to coat everything in the spices.</li><li>Add the garlic, cherry tomatoes, and Braggs. Cook another 4 minutes until the tomatoes soften and everything is nicely combined.</li><li>Finish with lime juice and cilantro, taste and adjust seasoning. Serve immediately with warmed tortillas and all the fixins.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>red potatoes, red onion, jalapeño, cherry tomatoes, garlic, cilantro, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>firm silken tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>grapeseed or olive oil, veggie broth, nutritional yeast, Braggs Aminos or soy sauce, flour tortillas</span></div><div class="shop-row"><span class="shop-k">spices</span><span>smoked paprika, cumin, chili powder, salt</span></div><div class="shop-row"><span class="shop-k">condiments</span><span>salsa, hot sauce, guacamole</span></div></details>
+   <p class="src">Nooch = nutritional yeast if you&#x27;re not cool like that. Remind anyone who slept in that you cooked breakfast SO THE DISHES ARE ALL THEM.</p>
+   <a class="notion" href="https://app.notion.com/p/Jalape-o-Tofu-Breakfast-Tacos-338302d3e376814aa4e8dcdd3548194a" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d31223">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Erewhon Copycat Kale &amp; White Bean Salad</h1>
+   <div class="meta big">10 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">lunch</span><span class="pill">salad</span><span class="pill">quick</span><span class="pill">high protein</span><span class="pill">meal prep</span></div>
+   <div class="note"><span class="note-i">🥬</span><div>All quantities to preference — scale up or down based on how many you&#x27;re feeding. This comes together in about 10 minutes.</div></div>
+<h3 class="sec">Ingredients</h3>
+<h3 class="sub">Salad</h3>
+<ul class="rl"><li>Kale, stems removed and roughly chopped</li><li>White beans (canned, drained and rinsed)</li><li>Avocado, sliced or cubed</li><li>Pumpkin seeds</li><li>Hemp seeds</li><li>Salt and pepper to taste</li></ul>
+<h3 class="sub">Dressing</h3>
+<ul class="rl"><li>Lemon juice — to taste</li><li>Olive oil — to taste</li><li>Dijon mustard — a small spoonful</li><li>Maple syrup — a small drizzle</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Add the chopped kale to a large bowl. Drizzle with a little olive oil and a pinch of salt, then massage with your hands for 1–2 minutes until the leaves soften and darken. Don&#x27;t skip this — it completely transforms the texture.</li><li>Whisk together the lemon juice, olive oil, dijon, and maple syrup in a small bowl or jar until combined. Taste and adjust the balance — more lemon for brightness, more maple for sweetness.</li><li>Add the white beans, avocado, pumpkin seeds, and hemp seeds to the kale.</li><li>Pour the dressing over the bowl and toss everything together until well coated.</li><li>Season with salt and pepper to taste. Serve immediately.</li></ol>
+<div class="note"><span class="note-i">💡</span><div>Massaged kale holds up really well — this salad actually gets better as it sits and the dressing soaks in. Great for meal prep.</div></div>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>kale, avocado, lemon</span></div><div class="shop-row"><span class="shop-k">protein</span><span>white beans (canned)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>olive oil, pumpkin seeds, hemp seeds, dijon mustard, maple syrup</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, pepper</span></div></details>
+   <p class="src">All quantities to preference. Massaging the kale is non-negotiable — it softens the leaves and makes it actually enjoyable to eat.</p>
+   <a class="notion" href="https://app.notion.com/p/Erewhon-Copycat-Kale-White-Bean-Salad-338302d3e37681f190b1c1f0bc941223" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d3ae01">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>20 Min Thai Basil Tofu</h1>
+   <div class="meta big">20 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">quick</span><span class="pill">spicy</span><span class="pill">high protein</span></div>
+   <h3 class="sec">Tofu</h3>
+<ul class="rl"><li>1 block medium firm tofu</li><li>1 tbsp light soy sauce</li><li>Cornstarch / cornflour — enough to coat</li></ul>
+<div class="note"><span class="note-i">♨️</span><div>Air fry at 400°F for ~5 minutes until crispy.</div></div>
+<h3 class="sec">Sauce</h3>
+<ul class="rl"><li>1 tbsp ginger paste</li><li>2 cloves garlic</li><li>2 tbsp light soy sauce</li><li>½ tbsp dark soy sauce</li><li>1 tbsp vegetarian oyster sauce</li><li>1 tbsp sugar (or sweetener of choice)</li><li>1 tbsp chili crisp</li><li>⅓ cup water</li><li>1 birds eye red chilli — adjust to your spice tolerance</li><li>8–10 fresh Thai basil leaves</li></ul>
+<h3 class="sec">Serve With</h3>
+<ul class="rl"><li>Steamed white or brown rice</li><li>Noodles of your choice</li></ul>
+<h3 class="sec">Instructions</h3>
+<ol class="rl"><li>Cube the tofu, toss with soy sauce, and coat lightly in cornstarch.</li><li>Air fry at 400°F for 5 minutes until golden and slightly crispy. Set aside.</li><li>Combine all sauce ingredients in a saucepan over medium heat. Stir and let it reduce for a couple of minutes.</li><li>Add the air-fried tofu into the sauce. Reduce heat to low and simmer, stirring occasionally, until the sauce thickens and coats the tofu.</li><li>Turn off the heat and stir in the Thai basil leaves — the residual heat wilts them perfectly without killing the fragrance.</li><li>Serve immediately over rice or noodles.</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>garlic, birds eye red chilli, fresh thai basil</span></div><div class="shop-row"><span class="shop-k">protein</span><span>medium firm tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>light soy sauce, dark soy sauce, vegetarian oyster sauce, cornstarch, ginger paste, chili crisp, sugar, water, rice or noodles</span></div></details>
+   <p class="src">Cornstarch = cornflour depending on where you are. Adjust birds eye chilli to your spice tolerance. Great over both rice and noodles.</p>
+   <a class="notion" href="https://app.notion.com/p/20-Min-Thai-Basil-Tofu-338302d3e37681f7a5aaf1484e76ae01" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d33c42">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Sushi Bowl with Kimchi Protein Sauce</h1>
+   <div class="meta big">25 min · serves 2</div>
+   <div class="pills"><span class="pill">vegetarian</span><span class="pill">lunch</span><span class="pill">dinner</span><span class="pill">bowl</span><span class="pill">high protein</span></div>
+   <div class="note"><span class="note-i">🍱</span><div>Makes 2 servings. Simple, fresh, and comes together fast. Start the rice first — everything else can be prepped while it cooks.</div></div>
+<h3 class="sec">Seasoned Rice</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>Just under 1 cup dry white rice (makes ~2 servings)</li><li>Rice vinegar — a good splash, to taste</li><li>Pinch of salt (optional)</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Cook rice according to package directions.</li><li>While still warm, stir in rice vinegar to taste. Set aside.</li></ol>
+<h3 class="sec">Marinated Tofu &amp; Veggies</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>Extra firm tofu, cubed or sliced</li><li>Soy sauce or ponzu — enough to coat</li><li>Carrots, thinly sliced lengthwise</li><li>Cucumber, diced</li><li>Soy sauce or ponzu for the veggie marinade — a splash</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Toss the tofu in soy sauce or ponzu and let it sit while you prep everything else — even 10 minutes makes a difference.</li><li>In a separate bowl, toss the sliced carrots and diced cucumber with a splash of soy sauce or ponzu. Let those marinate too.</li><li>You can serve the tofu raw or give it a quick pan sear for a bit more texture — your call.</li></ol>
+<h3 class="sec">Kimchi Protein Sauce</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>¼ cup Greek yogurt</li><li>¼ cup vegan mayo</li><li>Kimchi to taste (start with 2–3 tbsp, go from there)</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Add all ingredients to a blender and blend until smooth.</li><li>Taste and add more kimchi if you want more funk and heat. Keep refrigerated until serving.</li></ol>
+<h3 class="sec">Bowl Assembly</h3>
+<h3 class="sub">You&#x27;ll also need</h3>
+<ul class="rl"><li>Shelled edamame</li><li>Avocado, sliced</li><li>Nori / seaweed sheets</li><li>Furikake</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Add a base of seasoned rice to each bowl.</li><li>Arrange the tofu, marinated carrots and cucumber, edamame, and avocado on top.</li><li>Drizzle the kimchi protein sauce generously over everything.</li><li>Finish with a good shake of furikake. Serve with nori sheets on the side for scooping.</li></ol>
+<div class="note"><span class="note-i">🥢</span><div>The kimchi sauce is the move. Make a little extra — it keeps in the fridge and is great as a dip or dressing.</div></div>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>carrots, cucumber, avocado</span></div><div class="shop-row"><span class="shop-k">protein</span><span>extra firm tofu, shelled edamame</span></div><div class="shop-row"><span class="shop-k">dairy</span><span>greek yogurt</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white rice, rice vinegar, soy sauce or ponzu, vegan mayo, kimchi, nori or seaweed sheets, furikake</span></div></details>
+   <p class="src">Makes 2 servings. Use just under 1 cup of dry rice total. Kimchi amount in sauce is fully to taste — start with a few tablespoons and blend up from there.</p>
+   <a class="notion" href="https://app.notion.com/p/Sushi-Bowl-with-Kimchi-Protein-Sauce-338302d3e37681fe8b55faa9c6ef3c42" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d3c376">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Vegan Burrito Bowl with Chipotle Yogurt Sauce</h1>
+   <div class="meta big">30 min · serves 2</div>
+   <div class="pills"><span class="pill">vegetarian</span><span class="pill">lunch</span><span class="pill">dinner</span><span class="pill">bowl</span><span class="pill">quick</span></div>
+   <div class="note"><span class="note-i">🫶</span><div>A wing-it recipe — all quantities are to preference. The only thing with an actual measurement is the yogurt sauce. Everything else, trust your gut.</div></div>
+<h3 class="sec">Cilantro Lime Rice</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>White or brown rice (however much you want to eat)</li><li>Juice of ½–1 lime</li><li>Fresh cilantro, chopped — to taste</li><li>Pinch of salt</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Cook your rice however you normally do.</li><li>While still warm, stir in lime juice, cilantro, and a pinch of salt. Taste and adjust.</li></ol>
+<h3 class="sec">Chipotle Greek Yogurt Sauce</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>½ cup Greek yogurt</li><li>1 chipotle pepper in adobo (use 2 if you want more heat)</li><li>Juice of 1 lime</li><li>Salt to taste</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Blend or whisk all ingredients together until smooth.</li><li>Taste and adjust salt or lime. Keep in the fridge until ready to serve.</li></ol>
+<h3 class="sec">Bowl Assembly</h3>
+<h3 class="sub">Toppings (all to preference)</h3>
+<ul class="rl"><li>Mixed beans (black, pinto, kidney — whatever you have)</li><li>Impossible meat, cooked and seasoned with taco seasoning</li><li>Cherry tomatoes, halved</li><li>Jalapeño, sliced</li><li>Red onion, thinly sliced or diced</li><li>Avocado, sliced or smashed</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Cook the impossible meat in a pan over medium-high heat, breaking it up as it cooks. Add taco seasoning and a splash of water, stir to coat.</li><li>Warm your beans — straight from the can is fine, just heat them through.</li><li>Add a base of cilantro lime rice to your bowl.</li><li>Pile on the beans, impossible meat, and all your toppings.</li><li>Drizzle the chipotle yogurt sauce generously over the top.</li></ol>
+<div class="note"><span class="note-i">🍋</span><div>Squeeze a little extra lime over the whole thing right before eating. Makes a difference.</div></div>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>cherry tomatoes, jalapeño, red onion, avocado, cilantro, lime</span></div><div class="shop-row"><span class="shop-k">protein</span><span>impossible meat, mixed beans (canned)</span></div><div class="shop-row"><span class="shop-k">dairy</span><span>greek yogurt</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>white or brown rice, chipotle pepper in adobo</span></div><div class="shop-row"><span class="shop-k">spices</span><span>taco seasoning, salt</span></div><div class="shop-row"><span class="shop-k">condiments</span><span>hot sauce</span></div></details>
+   <p class="src">A total wing-it recipe — all portions are to preference. Scale everything up or down based on how hungry you are.</p>
+   <a class="notion" href="https://app.notion.com/p/Vegan-Burrito-Bowl-with-Chipotle-Yogurt-Sauce-338302d3e37681da9779f723d526c376" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d3105c">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Potato &amp; Chickpea Curry</h1>
+   <div class="meta big">75 min · serves 4</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">dinner</span><span class="pill">curry</span><span class="pill">comfort food</span><span class="pill">spicy</span></div>
+   <div class="note"><span class="note-i">⚠️</span><div>Make the Cashew Cream, Cilantro Sauce, and Spice Blend BEFORE you start anything else. Don&#x27;t be a hero.</div></div>
+<h3 class="sec">Cashew Cream</h3>
+<div class="note"><span class="note-i">💅</span><div>Optional, kind of. If you want real thick, creamy goodness make it from scratch. If you are a ratchet bitch without a taste for the finer things in life, you can get it canned or whatever.</div></div>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>1 cup raw cashews</li><li>About ½ cup water</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Boil some water.</li><li>Put your cashews in a heat-safe container (Pyrex measuring glass works great).</li><li>Pour boiling water over the cashews until fully covered. Let sit 15 minutes, then drain.</li><li>Once cooled, blend with about ½ cup fresh water. Should be thick enough to stick to the back of a spoon. Add a touch more water if it won&#x27;t blend, but keep it thiqqq.</li><li>Scrape into a container or mason jar and set aside.</li></ol>
+<h3 class="sec">Spicy Cilantro Sauce</h3>
+<div class="note"><span class="note-i">🌿</span><div>Again optional, but soooo good. Don&#x27;t be a bitch — just make it. Make extra and jar it up. Goes well with a lot of stuff, keeps up to 1 week in the fridge.</div></div>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>2 garlic cloves, minced</li><li>3 tbsp extra-virgin olive oil</li><li>¼ tsp ground coriander</li><li>¾ tsp coarse sea salt, plus more to taste</li><li>1 cup tightly packed fresh cilantro (chopped a little before blending)</li><li>2 tbsp fresh lemon juice</li><li>½ jalapeño (or a whole one if you aren&#x27;t a bitch)</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Combine garlic, olive oil, coriander, and salt in a small skillet.</li><li>Bring to a simmer over medium heat. Cook until garlic is fragrant, about 1½ minutes. Remove from heat and let cool.</li><li>Transfer oil mixture to a blender. Add cilantro, lemon juice, jalapeño, and ¼ cup water. Blend until smooth.</li><li>Season with salt as needed. Use immediately or refrigerate in an airtight container for up to 1 week.</li></ol>
+<h3 class="sec">Spice Blend</h3>
+<div class="note"><span class="note-i">🌶️</span><div>Non-negotiable. The whole dish is centered around this. Don&#x27;t fuck it up.</div></div>
+<h3 class="sub">Ingredients (makes ~5 tsp)</h3>
+<ul class="rl"><li>¾ tsp salt</li><li>1 tsp ground turmeric</li><li>1 tsp coriander (seeds or ground)</li><li>¾ tsp cumin</li><li>¾ tsp fenugreek seeds</li><li>¼ tsp brown mustard (seeds or ground) — DRY. Do NOT use the condiment.</li><li>¼ tsp ground cinnamon</li><li>1 whole clove</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Get a small pan going on extra low heat.</li><li>Add all spices and toast until fragrant, about 1 minute.</li><li>Scrape into a spice grinder and grind down. Set aside.</li></ol>
+<h3 class="sec">The Curry</h3>
+<h3 class="sub">Ingredients</h3>
+<ul class="rl"><li>A1 can chickpeas (garbanzo beans for the uninitiated)</li><li>3 garlic cloves, minced</li><li>1 lb Yukon gold potatoes, peeled and cut into ½-inch cubes</li><li>3 tbsp extra-virgin olive oil</li><li>Freshly ground white pepper (rainbow or black if you&#x27;re uncultured)</li><li>1 fennel bulb (8–10 oz), trimmed (fronds reserved), quartered, cored, finely chopped — USE THE ACTUAL VEGETABLE, NOT JUST THE SEEDS</li><li>¾ tsp to 1 tbsp seeded minced habanero chile (your call)</li><li>2 tbsp tomato paste</li><li>3 cups vegetable stock</li><li>1 cup cashew cream (you made it, right?)</li><li>Fresh cilantro, for topping</li><li>Fresh lime juice, for finishing</li></ul>
+<h3 class="sub">Instructions</h3>
+<ol class="rl"><li>Preheat oven to 450°F. Line a baking sheet with parchment paper.</li><li>Toss potatoes with 1 tbsp olive oil, ½ tsp salt, and white pepper. Spread on baking sheet in a single layer.</li><li>Roast until tender and golden on the edges, 25–30 minutes. Set aside.</li><li>In a large pot with a lid, warm remaining 2 tbsp olive oil over medium-high heat. Add fennel and sauté until softened, 4–5 minutes.</li><li>Add garlic and habanero. Sauté until garlic is fragrant, 3–4 minutes.</li><li>Stir in the spice blend and cook, stirring, for about 2 minutes.</li><li>Stir in tomato paste until well combined.</li><li>Pour in stock and cashew cream. Add the potatoes and chickpeas. Stir well.</li><li>Reduce heat to medium-low, partially cover, and simmer about 20 minutes — stirring occasionally and scraping the bottom — until thickened and flavors have melded. Season with salt.</li><li>Serve over rice. Top with cilantro sauce, fresh cilantro, fennel fronds, and a big squeeze of lime juice.</li></ol>
+<div class="note"><span class="note-i">🏆</span><div>You did it. Now eat.</div></div>
+<p>&lt;empty-block/&gt;</p>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>Yukon gold potatoes, fennel bulb, garlic, habanero, cherry tomatoes, cilantro, jalapeño, lime, lemon</span></div><div class="shop-row"><span class="shop-k">protein</span><span>chickpeas (canned)</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>olive oil, tomato paste, vegetable stock, raw cashews, water</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, turmeric, coriander, cumin, fenugreek, brown mustard, cinnamon, clove, white pepper</span></div></details>
+   <p class="src">Cashew cream and cilantro sauce can be made ahead. Extra cilantro sauce keeps 1 week in the fridge — great on other meals too. FOR THE LOVE OF GOD use actual fennel bulb, not just the seeds.</p>
+   <a class="notion" href="https://app.notion.com/p/Potato-Chickpea-Curry-338302d3e3768179bc2df1c939a2105c" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div><div class="detail" id="r338302d39c8f">
+ <div class="sheet">
+  <a class="close" href="#top" aria-label="Close">&#10005;</a>
+  <div class="hero"><div class="heroimg"></div></div>
+  <div class="dbody">
+   <h1>Mediterranean Quinoa Bowl with Tofu Feta</h1>
+   <div class="meta big">40 min · serves 2</div>
+   <div class="pills"><span class="pill">vegan</span><span class="pill">lunch</span><span class="pill">dinner</span><span class="pill">bowl</span><span class="pill">meal prep</span></div>
+   <h3 class="sec">🧾 Ingredients</h3>
+<h3 class="sub">Quinoa</h3>
+<ul class="rl"><li>[ ] 1 cup quinoa, washed thoroughly</li><li>[ ] 1¾ cup water</li><li>[ ] 1 tsp salt</li></ul>
+<h3 class="sub">Tofu Feta</h3>
+<ul class="rl"><li>[ ] 1 block firm or extra firm tofu</li><li>[ ] Juice from 1 lemon</li><li>[ ] ¼ cup olive oil</li><li>[ ] 1–2 tsp salt</li><li>[ ] 1 tsp chili flakes</li><li>[ ] 1 tsp dried oregano</li><li>[ ] 1 tbsp nutritional yeast (optional)</li></ul>
+<h3 class="sub">Salad</h3>
+<ul class="rl"><li>[ ] 3 Persian cucumbers</li><li>[ ] 15 cherry tomatoes</li><li>[ ] 1 red onion</li><li>[ ] ¼ bunch cilantro</li><li>[ ] 2 tbsp olive oil</li><li>[ ] Salt and pepper to taste</li><li>[ ] Juice from 1 lemon</li></ul>
+<h3 class="sub">To Serve</h3>
+<ul class="rl"><li>[ ] 1 batch homemade hummus</li><li>[ ] Kalamata olives</li><li>[ ] Freshly ground black pepper</li><li>[ ] Sumac</li></ul>
+<h3 class="sec">👩‍🍳 Directions</h3>
+<h3 class="sub">Quinoa</h3>
+<ol class="rl"><li>Rinse the quinoa under running water.</li><li>In a pot, combine the quinoa, water, and salt.</li><li>Bring to a boil, then cover, reduce heat, and simmer for 15 minutes.</li><li>Remove from heat and let sit covered for 10 more minutes. Fluff with a fork.</li></ol>
+<h3 class="sub">Tofu Feta</h3>
+<ol class="rl"><li>Cut tofu into small cubes and place in a jar or container.</li><li>Add lemon juice, olive oil, salt, chili flakes, oregano, and nutritional yeast.</li><li>Stir or shake to coat evenly.</li><li>Marinate at least 15 minutes, or refrigerate ahead for extra flavour.</li></ol>
+<h3 class="sub">Salad</h3>
+<ol class="rl"><li>Dice cucumbers, quarter tomatoes, thinly slice onion, chop cilantro.</li><li>Toss with olive oil, salt, pepper, and lemon juice.</li></ol>
+<h3 class="sub">Assemble</h3>
+<ol class="rl"><li>Add ½–1 cup cooked quinoa to each bowl.</li><li>Top with salad, ½ cup hummus, tofu feta, and kalamata olives.</li><li>Drizzle with olive oil and finish with black pepper and sumac.</li><li>Serve and enjoy!</li></ol>
+   <details class="shop"><summary>Shopping list</summary><div class="shop-row"><span class="shop-k">produce</span><span>Persian cucumbers, cherry tomatoes, red onion, cilantro, lemon</span></div><div class="shop-row"><span class="shop-k">protein</span><span>firm or extra firm tofu</span></div><div class="shop-row"><span class="shop-k">pantry</span><span>quinoa, olive oil, nutritional yeast, hummus, kalamata olives, water</span></div><div class="shop-row"><span class="shop-k">spices</span><span>salt, pepper, chili flakes, dried oregano, sumac</span></div></details>
+   
+   <a class="notion" href="https://app.notion.com/p/Mediterranean-Quinoa-Bowl-with-Tofu-Feta-338302d3e37681beb055c11b2c829c8f" target="_blank" rel="noopener">Open in Notion &rarr;</a>
+  </div>
+ </div>
+</div>
+</body></html>
